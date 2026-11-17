@@ -63,3 +63,26 @@ pytest -q
 
 ## License and data
 No license is assigned to third-party database contents. Review source terms before use. A project code license can be selected separately before public release.
+
+
+## Web app (initial prototype)
+
+A Streamlit interface is provided in `app.py`. The current version performs:
+- Input normalization and validation for standard amino-acid sequences.
+- Basic physicochemical descriptor calculation with Biopython ProtParam.
+- Explicit display of the prototype's scientific limitations.
+
+**Activity prediction is intentionally disabled.** This repository does not currently contain a validated, versioned model artifact or a documented training-time preprocessing pipeline. Do not interpret sequence descriptors as antimicrobial activity, toxicity, or safety predictions.
+
+### Run locally or deploy
+
+Install the app dependencies:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+For Streamlit Community Cloud, connect this repository, select branch `main`, and set the main file path to `app.py`. The app uses only the dependencies in `requirements.txt`; the Kaggle research environment remains separately defined in `requirements-p0.txt`.
+
+Before enabling any model inference, document the target-label definition, training dataset provenance, exact preprocessing/encoding, model version and checksum, homology-aware held-out evaluation, calibration, and limitations. Never expose an uncalibrated model score as clinical confidence.
