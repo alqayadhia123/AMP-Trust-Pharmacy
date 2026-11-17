@@ -1,0 +1,15 @@
+random_seed: 42
+target_definition:
+  name: null
+  positive_label: null
+  negative_label: null
+  evidence_required: true
+models:
+  - name: random_forest
+    enabled: false
+  - name: xgboost
+    enabled: false
+similarity:
+  clustering_tool: mmseqs2
+  identity_threshold: null
+  coverage_threshold: null
