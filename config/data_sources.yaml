@@ -1,0 +1,26 @@
+# Configure local/Kaggle input locations; do not commit raw datasets.
+sources:
+  apd6:
+    enabled: false
+    path: /kaggle/input/
+    version: null
+    retrieved_at: null
+    citation: null
+  dbaasp:
+    enabled: false
+    path: /kaggle/input/
+    version: null
+    retrieved_at: null
+    citation: null
+  camp:
+    enabled: false
+    path: /kaggle/input/
+    version: null
+    retrieved_at: null
+    citation: null
+  uniprot:
+    enabled: false
+    path: /kaggle/input/
+    version: null
+    retrieved_at: null
+    citation: null
