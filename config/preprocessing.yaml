@@ -1,0 +1,12 @@
+sequence:
+  min_length: 2
+  max_length: 500
+  accepted_standard_amino_acids: "ACDEFGHIKLMNPQRSTVWY"
+  ambiguous_residues: "XBZJUO"
+  preserve_nonstandard_records: true
+measurements:
+  preserve_raw_value: true
+  preserve_operator: true
+  require_unit: true
+  require_assay_context: true
+  mic_units_normalized: false
