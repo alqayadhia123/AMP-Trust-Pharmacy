@@ -18,7 +18,7 @@ AMP-Trust Pharmacy is a computational research project for data curation, peptid
 Check each source's current access terms, license, version, and citation requirements before downloading or redistributing data. Raw database exports are not included in this repository.
 
 ## Repository status
-Initial project scaffold. No dataset, trained model, experimental result, or candidate ranking is included yet.
+The repository contains the research scaffold, data-audit notebooks, preprocessing modules, tests, and an initial Streamlit sequence-descriptor prototype. No validated activity-prediction model, experimental result, or candidate ranking is currently published.
 
 ## Environment
 Designed for **Kaggle Notebooks** using Python. Start with CPU-only execution; a GPU is not required for the initial audit and baseline workflow.
@@ -53,8 +53,17 @@ All model comparisons must use the same pre-defined train/validation/test split.
 - Do not treat database absence as a negative label.
 - Do not publish fabricated data, performance metrics, or citations.
 
-## Structure
-See `docs/methodology_en.md`, `docs/methodology_ar.md`, and `docs/data_dictionary.md`.
+## Repository structure
+
+- `app.py`, `requirements.txt`: initial Streamlit sequence-analysis prototype (descriptors only; no activity prediction).
+- `notebooks/`: Kaggle inventory and data-audit notebooks currently tracked in Git.
+- `src/preprocessing/`: sequence, tabular-data, provenance, and MIC preprocessing utilities.
+- `config/`: data-source, preprocessing, model, and evaluation configuration.
+- `tests/`: automated tests for preprocessing and notebook structure.
+- `docs/`: methodology and data dictionary.
+- `reports/FILE_MANIFEST.md`: reported Kaggle artifact inventory and verification status.
+
+Kaggle working-directory outputs and trained weights are not assumed to be present in this repository. See the manifest for their current disposition.
 
 ## Tests
 ```bash
@@ -86,3 +95,8 @@ streamlit run app.py
 For Streamlit Community Cloud, connect this repository, select branch `main`, and set the main file path to `app.py`. The app uses only the dependencies in `requirements.txt`; the Kaggle research environment remains separately defined in `requirements-p0.txt`.
 
 Before enabling any model inference, document the target-label definition, training dataset provenance, exact preprocessing/encoding, model version and checksum, homology-aware held-out evaluation, calibration, and limitations. Never expose an uncalibrated model score as clinical confidence.
+
+
+## Data availability and artifact policy
+
+Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other third-party resources are not redistributed here by default. Users must obtain source data under the applicable terms and verify whether derived data may be shared. The artifact manifest records reported local outputs but does not claim that their hashes, contents, licenses, or scientific validity have been independently verified.
