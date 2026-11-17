@@ -1,0 +1,14 @@
+split:
+  strategy: homology_aware
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  random_seed: 42
+evaluation:
+  report_auroc: true
+  report_auprc: true
+  report_mcc: true
+  report_sensitivity_specificity: true
+  calibration_required: true
+  confidence_intervals_required: true
+  test_set_used_for_model_selection: false
