@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pytest nbformat
+        run: python -m pip install --upgrade pytest nbformat biopython
       - name: Run unit tests and notebook validation
         run: python -m pytest -q
