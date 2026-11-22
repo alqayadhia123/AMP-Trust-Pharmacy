@@ -1,20 +1,10 @@
-import re
-
 import streamlit as st
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
+from src.preprocessing.sequences import normalize_sequence_input
+
 STANDARD_AA = set("ACDEFGHIKLMNPQRSTVWY")
 MAX_LENGTH = 500
-
-
-def normalize_sequence(raw: str) -> str:
-    """Normalize pasted FASTA-like sequence text to a compact uppercase sequence."""
-    lines = [
-        line.strip()
-        for line in raw.splitlines()
-        if line.strip() and not line.lstrip().startswith(">")
-    ]
-    return re.sub(r"\s+", "", "".join(lines)).upper()
 
 
 def validate_sequence(sequence: str) -> tuple[bool, str]:
@@ -62,8 +52,13 @@ raw_sequence = st.text_area(
 )
 
 if st.button("Analyze sequence", type="primary"):
-    candidate = normalize_sequence(raw_sequence)
-    valid, message = validate_sequence(candidate)
+    try:
+        candidate = normalize_sequence_input(raw_sequence)
+        valid, message = validate_sequence(candidate)
+    except ValueError as exc:
+        candidate = ""
+        valid, message = False, str(exc)
+
     if valid:
         st.session_state["analyzed_sequence"] = candidate
         st.session_state.pop("sequence_error", None)
