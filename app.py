@@ -48,7 +48,7 @@ raw_sequence = st.text_area(
     "Peptide sequence",
     placeholder="KWKLFKKIGAVLKVL",
     height=120,
-    help="يمكن لصق تسلسل خام أو FASTA؛ سيتم تجاهل سطر العنوان الذي يبدأ بعلامة >.",
+    help="يمكن لصق تسلسل خام أو سجل FASTA واحد فقط؛ تُرفض ملفات FASTA متعددة السجلات لمنع دمج ببتيدات مختلفة.",
 )
 
 if st.button("Analyze sequence", type="primary"):
