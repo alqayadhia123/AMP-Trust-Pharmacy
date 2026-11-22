@@ -1,6 +1,6 @@
 import streamlit as st
-from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
+from src.preprocessing.descriptors import calculate_descriptors
 from src.preprocessing.sequences import normalize_sequence_input
 
 STANDARD_AA = set("ACDEFGHIKLMNPQRSTVWY")
@@ -18,17 +18,6 @@ def validate_sequence(sequence: str) -> tuple[bool, str]:
     if invalid:
         return False, "رموز غير مدعومة: " + ", ".join(invalid)
     return True, ""
-
-
-def calculate_descriptors(sequence: str) -> dict[str, float]:
-    analysis = ProteinAnalysis(sequence)
-    return {
-        "Molecular weight (Da)": analysis.molecular_weight(),
-        "Theoretical pI": analysis.isoelectric_point(),
-        "Aromaticity": analysis.aromaticity(),
-        "Instability index": analysis.instability_index(),
-        "GRAVY": analysis.gravy(),
-    }
 
 
 st.set_page_config(page_title="AMP-Trust Pharmacy", page_icon="🧬", layout="centered")
