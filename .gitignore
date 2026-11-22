@@ -21,3 +21,7 @@ reports/generated/
 *.pth
 *.safetensors
 kaggle.json
+
+# Local Streamlit secrets (API keys and credentials)
+.streamlit/secrets.toml
+.streamlit/secrets.*.toml
