@@ -165,7 +165,7 @@ pytest -q tests/test_sequences.py tests/test_sequence_input.py
 
 ## SHIRAA 2026 participation integrity\n\n- [إفصاح العمل السابق والجدول الزمني وشروط المشاركة](docs/SHIRAA_INTEGRITY_AND_TIMELINE_AR.md). The repository contains a pre-hackathon prototype; disclose the baseline and confirm with the organizers that extending it is eligible.\n\n## Evidence-table audit (new prototype capability)
 
-The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 10 MiB) and checks required context fields, sequence format, MIC parsing (preserving qualifiers such as `<` and `>`), duplicate sequences, and a SHA-256 fingerprint. It does not connect to APD6/DBAASP/CAMP, authenticate source records, review licenses, harmonize units, or validate biological claims. Uploaded bytes are processed in memory by this audit function; review hosting/session policies before uploading restricted data. See [the Arabic guide](docs/EVIDENCE_AUDIT_GUIDE_AR.md).
+The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 10 MiB) and checks required context fields, sequence format, MIC parsing (preserving qualifiers such as `<` and `>`), duplicate sequences, and a SHA-256 fingerprint. It does not connect to APD6/DBAASP/CAMP, authenticate source records, review licenses, harmonize units, or validate biological claims. Uploaded bytes are processed in memory by this audit function; review hosting/session policies before uploading restricted data. Use the [blank upload template](examples/evidence_upload_template.csv) and see [the Arabic guide](docs/EVIDENCE_AUDIT_GUIDE_AR.md).
 
 ## Recorded test scenarios
 
