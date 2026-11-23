@@ -1,4 +1,4 @@
-# ملف التقديم التنفيذي المتكامل — AMP-Trust Pharmacy / شِراع 2026
+# ملف التقديم التنفيذي المتكامل — الثقة في الببتيدات | AMP-Trust Pharmacy / شِراع 2026
 
 **نسخة العمل:** 0.1 — 23 نوفمبر 2026  
 **المستودع:** https://github.com/alqayadhia123/AMP-Trust-Pharmacy  
@@ -23,7 +23,8 @@
 
 ## 2. هوية المشروع
 
-- الاسم: AMP-Trust
+- الاسم بالعربية: الثقة في الببتيدات
+- الاسم الرسمي: AMP-Trust Pharmacy
 - الاسم الوصفي: Antimicrobial Peptide Sequence Explorer & Evidence-Aware Workflow
 - الوصف الأكاديمي: AMP-Trust Pharmacy: A Computational Framework for Antimicrobial Peptide Screening, Safety Assessment, and Evidence-Based Evaluation
 - الشعار النصي: From Peptide Sequences to Evidence-Aware Insights
