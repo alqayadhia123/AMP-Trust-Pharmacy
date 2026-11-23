@@ -53,3 +53,23 @@ def test_ai_cannot_introduce_unreferenced_numeric_mic_or_mbc():
 
     assert verification["status"] == "REVIEW_REQUIRED"
     assert verification["checks"]["no_unverified_mic_mbc_values"] is False
+
+
+def test_ai_positive_activity_claim_is_flagged_for_review():
+    result = run_analysis_workflow("ACDEFGHIK")
+
+    verification = verify_ai_stage(result, "This peptide is antimicrobial and active against bacteria.")
+
+    assert verification["status"] == "REVIEW_REQUIRED"
+    assert verification["checks"]["no_flagged_positive_biological_claims"] is False
+
+
+def test_ai_explicit_negative_limit_statement_is_not_flagged_as_positive_claim():
+    result = run_analysis_workflow("ACDEFGHIK")
+
+    verification = verify_ai_stage(
+        result,
+        "These descriptors do not establish antimicrobial activity or safety.",
+    )
+
+    assert verification["checks"]["no_flagged_positive_biological_claims"] is True
