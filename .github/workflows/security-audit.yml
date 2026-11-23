@@ -1,0 +1,71 @@
+name: Security and dependency audit
+
+on:
+  push:
+    branches: [main, audit/amp-trust-p0]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-history-scan:
+    name: Scan full Git history for secrets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout complete repository history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITLEAKS_LICENSE is required for organization-owned repositories only.
+
+  dependency-inventory:
+    name: Generate SBOM and dependency license inventory
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: streamlit-app
+            requirements: requirements.txt
+          - name: research-kaggle
+            requirements: requirements-p0.txt
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ${{ matrix.requirements }}
+      - name: Install project dependencies and audit tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r "${{ matrix.requirements }}"
+          python -m pip install cyclonedx-bom pip-licenses
+      - name: Generate CycloneDX SBOM from installed environment
+        run: |
+          cyclonedx-py environment --of JSON -o "sbom-${{ matrix.name }}.json"
+      - name: Generate installed-package license inventory
+        run: |
+          pip-licenses --format=json --with-urls --with-description > "licenses-${{ matrix.name }}.json"
+      - name: Upload audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.name }}-sbom-and-licenses"
+          path: |
+            sbom-${{ matrix.name }}.json
+            licenses-${{ matrix.name }}.json
+          if-no-files-found: error
+          retention-days: 30
