@@ -23,11 +23,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # GITLEAKS_LICENSE is required for organization-owned repositories only.
+      - name: Scan every reachable commit and ref with Gitleaks
+        uses: docker://ghcr.io/gitleaks/gitleaks:v8.24.3
+        with:
+          args: git --log-opts=--all --redact --exit-code 2 .
 
   dependency-inventory:
     name: Generate SBOM and dependency license inventory
