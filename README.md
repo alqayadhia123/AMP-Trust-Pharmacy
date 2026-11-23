@@ -136,3 +136,13 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 
 - [تقرير تدقيق ما قبل الإتاحة العامة](docs/PUBLIC_RELEASE_AUDIT_AR.md)
 - سير عمل [فحص تاريخ Git للأسرار وتوليد SBOM وجرد تراخيص الاعتماديات](.github/workflows/security-audit.yml). تُرفع المخرجات كـ GitHub Actions artifacts ولا تُضاف تلقائياً إلى المستودع.
+
+
+## Project presentation
+
+- [Arabic presentation overview and eight-slide outline](docs/AMP-TRUST_PRESENTATION_AR.md)
+- [Google Slides presentation](https://docs.google.com/presentation/d/1morbeeUdccHCHP_Hglh2rugI3OyEVNnT/edit?usp=sharing)
+- [Live prototype](https://amp-trust-pharmacy-abdo.streamlit.app/)
+- [GitHub repository](https://github.com/alqayadhia123/AMP-Trust-Pharmacy)
+
+The presentation overview is evidence-bounded and distinguishes implemented prototype features from planned work. The original owner-provided logo and editable PPTX binary are not yet stored in this repository; see the presentation document for the current limitation.
