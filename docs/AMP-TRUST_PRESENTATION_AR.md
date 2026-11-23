@@ -5,6 +5,8 @@
 **الغرض:** عرض الوظائف الموجودة فعلياً وحدودها وأدلة التحقق.
 
 ## الروابط
+- [مسودة العرض التفصيلية — 7 شرائح وستة محاور محتوى](SHIRAA_FIRST_PRESENTATION_DRAFT_AR.md)
+- [سجل جلسة Kaggle وحدود التحقق](KAGGLE_SESSION_AUDIT_RECORD_AR.md)
 - [Google Slides — العرض الذي زوّد به صاحب المشروع](https://docs.google.com/presentation/d/1morbeeUdccHCHP_Hglh2rugI3OyEVNnT/edit?usp=sharing)
 - [تطبيق Streamlit](https://amp-trust-pharmacy-abdo.streamlit.app/)
 - [مستودع GitHub](https://github.com/alqayadhia123/AMP-Trust-Pharmacy)
@@ -24,6 +26,10 @@
 - تدقيق CSV/TSV فحص بنية وسياق، وليس تصديقاً علمياً أو ترخيصياً.
 - تقرير تدقيق الملف JSON يتضمن SHA-256، ومعالجة الملف في الذاكرة.
 - لا توجد قاعدة أدلة دائمة أو RAG أو ربط آلي بـAPD6/DBAASP/CAMP أو وكيل مستقل.
+
+## مطابقة المسودة الجديدة
+
+المسودة التفصيلية في SHIRAA_FIRST_PRESENTATION_DRAFT_AR.md تتضمن ستة محاور محتوى مع شريحة عنوان: المشكلة، الابتكار/القيمة، المنهجية/النطاق، النتائج المثبتة، الأدلة والحوكمة، والقيود. تُعرض إحصاءات Kaggle كبيانات مسجلة سابقاً فقط، مع الإفصاح عن عدم توفر الملفات الخام في الجلسة الفورية لإعادة التحقق.
 
 ## حالة الأصول
 - ملف PowerPoint قابل للتحرير الذي أُنشئ سابقاً في المحادثة ليس مرفوعاً إلى هذا المستودع.
