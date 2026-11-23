@@ -11,6 +11,7 @@ import streamlit as st
 
 from src.preprocessing.descriptors import calculate_descriptors
 from src.preprocessing.sequences import normalize_sequence_input
+from src.workflow.orchestrator import run_analysis_workflow, verify_ai_stage
 
 STANDARD_AA = set("ACDEFGHIKLMNPQRSTVWY")
 MAX_LENGTH = 500
@@ -166,50 +167,25 @@ with st.container(border=True):
         submitted = st.form_submit_button("تحقق واحسب الخصائص", type="primary", use_container_width=True)
 
 if submitted:
-    events = []
     try:
-        start = time.perf_counter()
-        candidate = normalize_sequence_input(raw_sequence)
-        valid, message = validate_sequence(candidate)
-        events.append({
-            "stage": "Sequence validation",
-            "status": "نجاح" if valid else "فشل",
-            "duration_ms": (time.perf_counter() - start) * 1000,
-        })
-        if not valid:
-            st.session_state["analysis"] = None
-            st.session_state["ai_text"] = None
-            st.session_state["ai_error"] = None
-            st.error(message)
-        else:
-            start = time.perf_counter()
-            descriptors = calculate_descriptors(candidate)
-            if not all(math.isfinite(value) for value in descriptors.values()):
-                raise ValueError("نتجت قيمة غير منتهية من محرك الواصفات.")
-            events.append({
-                "stage": "Biopython / ProtParam",
-                "status": "نجاح",
-                "duration_ms": (time.perf_counter() - start) * 1000,
-            })
-            st.session_state["analysis"] = {
-                "sequence": candidate,
-                "descriptors": descriptors,
-                "created_at": _utc_now(),
-                "events": events,
-            }
-            st.session_state["ai_text"] = None
-            st.session_state["ai_error"] = None
+        result = run_analysis_workflow(raw_sequence)
+        st.session_state["analysis"] = result
+        st.session_state["ai_text"] = None
+        st.session_state["ai_error"] = None
+        st.session_state["ai_cost"] = None
     except ValueError as exc:
         st.session_state["analysis"] = None
+        st.session_state["ai_text"] = None
+        st.session_state["ai_error"] = None
         st.error(str(exc))
     except Exception as exc:
         st.session_state["analysis"] = None
-        st.error(f"تعذر إكمال الحساب. نوع الخطأ: {type(exc).__name__}")
+        st.error(f"تعذر إكمال سير العمل. نوع الخطأ: {type(exc).__name__}")
 
 analysis = st.session_state.get("analysis")
 
 if analysis:
-    st.success("اكتمل التحقق وحساب الواصفات بنجاح.")
+    st.success("اكتمل سير التحليل الحسابي الأساسي.")
     st.caption(f"وقت التحليل: {analysis['created_at']} · طول التسلسل: {len(analysis['sequence'])} amino acids")
     st.code(analysis["sequence"], language=None)
 
@@ -280,9 +256,12 @@ if analysis:
                     from cent_ai import explain_descriptors
                     with st.spinner("جارٍ طلب تفسير وصفي من Cent AI..."):
                         explanation, request_cost = explain_descriptors(analysis["sequence"], values)
+                    verification = verify_ai_stage(analysis, explanation)
                     st.session_state["ai_text"] = explanation
                     st.session_state["ai_error"] = None
                     st.session_state["ai_cost"] = request_cost
+                    if verification["status"] != "PASSED":
+                        st.warning("اكتشف مدقق الأرقام تعارضاً أو قيمة MIC/MBC غير موثقة؛ لن يُعتمد التقرير النهائي قبل المراجعة البشرية.")
                 except Exception as exc:
                     st.session_state["ai_text"] = None
                     st.session_state["ai_error"] = f"{type(exc).__name__}: تعذر إكمال طلب التفسير. تحقق من إعدادات Cent AI والاتصال."
@@ -296,22 +275,30 @@ if analysis:
 
     with verification_tab:
         st.subheader("التحقق والحوكمة")
-        checks = [
-            ("اجتياز فحص التسلسل", True, "تم قبول الرموز القياسية والطول المدعوم."),
-            ("اكتمال الواصفات الخمس", set(values) == set(DESCRIPTOR_HELP), "تم إنتاج جميع الواصفات المتوقعة."),
-            ("القيم الحسابية منتهية", all(math.isfinite(v) for v in values.values()), "تم فحص القيم عددياً."),
-            ("الفصل بين الحسابات والأدلة", True, "لا تُعرض بيانات تجريبية غير مسترجعة."),
-        ]
-        for label, passed, detail in checks:
-            (st.success if passed else st.error)(f"{'✓' if passed else '✕'} {label} — {detail}")
-        st.warning("لا تتضمن النسخة الحالية مدققاً دلالياً مستقلاً يثبت صحة كل ادعاء في النص المولد بواسطة الذكاء الاصطناعي.")
-        st.caption("الحالة: مراجعة بشرية مطلوبة قبل استخدام التقرير في استنتاج علمي.")
+        verification = analysis.get("verification", {})
+        if verification.get("status") == "PASSED":
+            st.success("اجتازت القيم الحسابية والفحوص الرقمية المنفذة.")
+        elif verification.get("status") == "REVIEW_REQUIRED":
+            st.error("التقرير محجوب عن الاعتماد النهائي حتى إتمام المراجعة البشرية.")
+        else:
+            st.info("لم يُطلب تفسير آلي؛ تم فحص اكتمال القيم الحسابية فقط.")
+        for check_name, passed in verification.get("checks", {}).items():
+            (st.success if passed else st.error)(f"{'✓' if passed else '✕'} {check_name}")
+        if verification.get("issues"):
+            st.markdown("**الملاحظات المكتشفة**")
+            for issue in verification["issues"]:
+                st.warning(issue)
+        st.caption("نطاق المدقق الحالي: اكتمال الواصفات، سلامة القيم العددية، ومطابقة الأرقام المسماة في نص AI، ورصد قيم MIC/MBC الرقمية غير المرتبطة بسجل أدلة.")
+        st.warning("التحقق الدلالي الشامل من كل الادعاءات العلمية غير منفذ؛ المراجعة البشرية تظل إلزامية.")
 
     with report_tab:
         st.subheader("التقرير وسجل التنفيذ")
         report = _make_report(analysis, st.session_state.get("ai_text"))
+        verification = analysis.get("verification", {})
+        if verification.get("report_approval") == "BLOCKED_PENDING_HUMAN_REVIEW":
+            st.error("هذه مسودة غير معتمدة: اكتُشف تعارض أو قيمة تجريبية رقمية غير موثقة. لا تستخدمها كتقرير نهائي.")
         st.download_button(
-            "تنزيل التقرير Markdown",
+            "تنزيل مسودة التقرير Markdown" if verification.get("report_approval") == "BLOCKED_PENDING_HUMAN_REVIEW" else "تنزيل التقرير Markdown",
             data=report.encode("utf-8"),
             file_name="amp_trust_analysis_report.md",
             mime="text/markdown",
@@ -324,6 +311,7 @@ if analysis:
                     "المرحلة": event["stage"],
                     "الحالة": event["status"],
                     "المدة (ms)": round(event["duration_ms"], 2),
+                    "التفاصيل": event.get("detail", ""),
                 }
                 for event in analysis["events"]
             ],
