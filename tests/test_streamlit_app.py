@@ -32,7 +32,7 @@ def test_streamlit_sequence_and_evidence_audit_user_flow():
     assert any("اكتمل سير التحليل الحسابي الأساسي" in item.value for item in app.success)
 
     app.file_uploader(key="evidence_table_upload").upload(
-        "functional-smoke.csv",
+        "amp_trust_smoke_test.csv",
         VALID_EVIDENCE_CSV,
         "text/csv",
     ).run(timeout=30)
