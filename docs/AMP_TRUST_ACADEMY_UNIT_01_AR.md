@@ -33,9 +33,9 @@ The training example sequence is illustrative only. It is not identified as a kn
 
 ## Assessment
 - Formative activity: 4 items with answer explanations.
-- Summative assessment: 8 items; pass threshold is 75% in the application.
+- Summative assessment: 8 items; pass threshold is 80% in the application (7/8 correct answers are required).
 - Final task: one-page computational assessment report template.
-- The prior program proposal used an 80% target; the current page uses 75% for a consistent 6/8 threshold. This is a configurable instructional choice, not an externally validated cut score.
+- The pass threshold is set to 80%; with eight questions, this means at least 7 correct answers (87.5%). This is an instructional choice, not an externally validated cut score.
 
 ## Limitations
 Quiz scores and learner progress are held only in the active Streamlit session. They are not stored in a database and are not certificates or verified credentials. The page has not been user-tested with a target learner cohort.
