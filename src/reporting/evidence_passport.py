@@ -43,7 +43,13 @@ def create_evidence_passport(analysis: dict[str, Any]) -> dict[str, Any]:
             "assay_validation": "NOT_PERFORMED",
         },
         "ai_interpretation": {
+            "requested": bool(analysis.get("ai_text")),
             "role": "OPTIONAL_DESCRIPTIVE_TEXT_ONLY",
+            "verification_status": (
+                verification.get("status", "NOT_REPORTED")
+                if analysis.get("ai_text")
+                else "NOT_REQUESTED"
+            ),
             "changes_computed_values": False,
             "independent_scientific_validation": False,
         },
