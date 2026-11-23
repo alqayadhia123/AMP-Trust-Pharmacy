@@ -146,3 +146,17 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [GitHub repository](https://github.com/alqayadhia123/AMP-Trust-Pharmacy)
 
 The presentation overview is evidence-bounded and distinguishes implemented prototype features from planned work. The original owner-provided logo and editable PPTX binary are not yet stored in this repository; see the presentation document for the current limitation.
+
+
+## Benchmark sequence validation
+
+- [ملاحظات مجموعة الاختبار المرجعية لتسلسلات الببتيدات](docs/BENCHMARK_DATASET_NOTES_AR.md)
+- `tests/test_sequences.py` يغطي تسلسلات الاختبار القياسية السبع، وتطبيع الأحرف الصغيرة، والأحماض الأمينية الملتبسة، والرموز غير الصالحة، وسلوك التسلسل القصير في مدقق الأبجدية الحالي.
+- القيم العددية المرسلة مع مجموعة الاختبار لا تُستخدم كقيم مرجعية مؤكدة قبل إعادة حسابها وتوثيق إصدار Biopython ومراجعة مصدر كل تسلسل.
+- هذه fixtures لا تمثل نتائج تجريبية للنشاط المضاد للميكروبات أو السمية أو السلامة.
+
+Run the focused tests with:
+
+```bash
+pytest -q tests/test_sequences.py tests/test_sequence_input.py
+```
