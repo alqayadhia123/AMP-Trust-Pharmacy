@@ -246,7 +246,7 @@ if analysis:
                 try:
                     from cent_ai import explain_descriptors
                     with st.spinner("جارٍ طلب تفسير وصفي من Cent AI..."):
-                        explanation, request_cost = explain_descriptors(analysis["sequence"], values)
+                        explanation, request_cost = explain_descriptors(len(analysis["sequence"]), values)
                     analysis["events"].append({
                         "stage": "Cent AI interpretation",
                         "status": "نجاح",
