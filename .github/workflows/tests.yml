@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, audit/amp-trust-p0, feature/amp-trust-academy-unit-01]
   pull_request:
-    branches: [main]
+    branches: [main, feature/amp-trust-academy-unit-01]
 
 jobs:
   tests:
