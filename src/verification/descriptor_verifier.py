@@ -14,7 +14,7 @@ DESCRIPTOR_ALIASES = {
 }
 NUMBER = r"([-+]?\d+(?:[.,]\d+)?)"
 MIC_MBC_NUMBER = re.compile(
-    r"\b(?:MIC|MBC)\b\s*(?:(?:value|of|is)\s*)?[:=]?\s*[<>≤≥]?\s*\d",
+    r"\b(?:MIC|MBC)\b(?:\s+(?:value|of|is))*\s*[:=]?\s*[<>≤≥]?\s*\d",
     re.IGNORECASE,
 )
 UNSUPPORTED_BIOLOGICAL_CLAIM = re.compile(
