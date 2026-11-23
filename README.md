@@ -74,6 +74,7 @@ Kaggle working-directory outputs and trained weights are not assumed to be prese
 
 ## SHIRAA 2026 presentation and evidence documents
 - [First presentation draft (7 slides)](docs/SHIRAA_FIRST_PRESENTATION_DRAFT_AR.md)
+- [Revised SHIRAA presentation V1 (7 slides; evidence-bounded)](docs/SHIRAA_PRESENTATION_V1_AR.md)
 - [Kaggle audit session record and limitations](docs/KAGGLE_SESSION_AUDIT_RECORD_AR.md)
 - [AMP-Trust Academy training models catalog](docs/TRAINING_MODELS_CATALOG_AR.md)
 - [Solution blueprint](docs/SOLUTION_BLUEPRINT_AR.md)
