@@ -1,4 +1,6 @@
-# AMP-Trust Pharmacy
+# الثقة في الببتيدات | AMP-Trust Pharmacy
+
+**الاسم العربي:** الثقة في الببتيدات.
 
 **Computational Framework for Antimicrobial Peptide Screening, Safety Assessment, and Evidence-Based Evaluation**
 
