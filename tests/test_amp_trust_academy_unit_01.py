@@ -27,3 +27,9 @@ def test_academy_page_states_current_product_boundaries():
 def test_academy_page_does_not_claim_persistent_learner_records():
     content = PAGE.read_text(encoding="utf-8")
     assert "لا تُحفظ في قاعدة بيانات دائمة" in content
+
+
+
+def test_academy_page_has_valid_python_syntax():
+    source = PAGE.read_text(encoding="utf-8")
+    compile(source, str(PAGE), "exec")
