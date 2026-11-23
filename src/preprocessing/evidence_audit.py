@@ -28,7 +28,7 @@ FIELD_ALIASES = {
     "organism": ("organism", "species", "target_organism", "microorganism"),
     "assay_method": ("assay_method", "method", "test_method"),
     "source_reference": (
-        "source_reference", "source_record_id", "source_id", "accession",
+        "source_reference", "source_record_id", "source_id", "source_citation", "accession",
         "citation", "reference", "doi", "source", "source_name", "database",
     ),
     "strain": ("strain", "organism_strain", "target_strain"),
