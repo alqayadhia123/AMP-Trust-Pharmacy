@@ -188,6 +188,8 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 
 ## مخرجات هاكاثون شراع 2026 — بالعربية
 
+- [الورشة 01 — هندسة المشكلة والقيمة والأدلة (النسخة التنفيذية الموسعة)](docs/WORKSHOP_01_PROBLEM_VALUE_EVIDENCE_AR.md)
+
 - [الورشة 01 — تعريف المشكلة والقيمة](docs/PROJECT_DEFINITION_CANVAS_AR.md)
 - [الورشة 02 — المخطط الهندسي للحل](docs/SOLUTION_BLUEPRINT_AR.md)
 - [الورشة 03 — النموذج الأولي وسيناريوهات الاختبار](docs/WORKING_PROTOTYPE_AR.md)
@@ -221,6 +223,15 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [توثيق تسجيل العرض المرئي وحدود الدليل](docs/DEMO_VIDEO_AR.md)
 
 The owner-provided screen recording has been reviewed and documented. The MP4 binary itself is **not yet stored in this repository**; see the documentation for the exact status and the required upload path.
+
+
+## Application endpoints and repository roles
+
+- [Macy — التطبيق العملي الشامل والملخص](https://macy-abdo.streamlit.app/) — يصفه مالك المشروع بأنه واجهة التطبيق العملي الشامل والملخص.
+- [AMP-Trust Pharmacy Streamlit app](https://amp-trust-pharmacy-abdo.streamlit.app/) — التطبيق المرتبط سابقاً بمستودع AMP-Trust.
+- [GitHub repository](https://github.com/alqayadhia123/AMP-Trust-Pharmacy) — مصدر الشيفرة والوثائق وسجل التطوير.
+
+**Deployment caveat:** إدراج الرابطين يوضح دورهما وفق إفادة المالك؛ ولا يثبت أن أي تطبيق حي يعرض أحدث Commit أو جميع ميزات فرع التطوير. تحقق من النسخة الحية وتاريخها قبل العرض. لا تُنسب ميزة Evidence Passport إلى التطبيق المنشور قبل دمجها ونشرها بموافقة المالك.
 
 ## Project presentation
 
