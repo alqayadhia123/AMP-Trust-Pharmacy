@@ -2,7 +2,7 @@
 
 ## 1. البيانات الأساسية
 
-- **اسم المشروع:** AMP-Trust — Antimicrobial Peptide Sequence Explorer & Agentic Workflow.
+- **اسم المشروع:** AMP-Trust — Antimicrobial Peptide Sequence Explorer & Evidence-Aware Workflow.
 - **الوصف المختصر:** تطبيق ويب بحثي/تعليمي لفحص تسلسلات الببتيدات وحساب واصفاتها الفيزيائية والكيميائية، مع تفسير وصفي اختياري ومقيد بالحدود العلمية.
 - **المسار المقترح:** الصحة وجودة الحياة أو الذكاء الاصطناعي بالعربية أو التحدي المفتوح؛ يحدد المسار النهائي وفق التسجيل الرسمي وملاءمة المشروع.
 - **المخرج العملي:** تطبيق Python/Streamlit يستخدم Biopython/ProtParam، مع تكامل اختياري مع Cent AI.
