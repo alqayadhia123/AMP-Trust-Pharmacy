@@ -19,19 +19,19 @@ from src.preprocessing.sequences import audit_sequence
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 FIELD_ALIASES = {
-    "sequence": {"sequence", "peptide_sequence", "aa_sequence", "amino_acid_sequence"},
-    "mic": {
+    "sequence": ("sequence", "peptide_sequence", "aa_sequence", "amino_acid_sequence"),
+    "mic": (
         "mic", "mic_value", "mic_ug_ml", "mic_g_ml", "mic_mg_l",
         "minimum_inhibitory_concentration",
-    },
-    "unit": {"mic_unit", "mic_units", "unit", "concentration_unit"},
-    "organism": {"organism", "species", "target_organism", "microorganism"},
-    "assay_method": {"assay_method", "method", "test_method"},
-    "source_reference": {
+    ),
+    "unit": ("mic_unit", "mic_units", "unit", "concentration_unit"),
+    "organism": ("organism", "species", "target_organism", "microorganism"),
+    "assay_method": ("assay_method", "method", "test_method"),
+    "source_reference": (
         "source_reference", "source_record_id", "source_id", "accession",
         "citation", "reference", "doi", "source", "source_name", "database",
-    },
-    "strain": {"strain", "organism_strain", "target_strain"},
+    ),
+    "strain": ("strain", "organism_strain", "target_strain"),
 }
 REQUIRED_CONTEXT = ("sequence", "mic", "unit", "organism", "assay_method", "source_reference")
 
