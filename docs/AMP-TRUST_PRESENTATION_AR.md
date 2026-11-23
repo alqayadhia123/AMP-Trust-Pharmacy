@@ -1,34 +1,34 @@
-# AMP-Trust Pharmacy — Project Presentation (Arabic)
+# العرض التقديمي — الثقة في الببتيدات | AMP-Trust Pharmacy
 
-**Project:** AMP-Trust Pharmacy  
-**Hackathon:** SHIRAA 2026  
-**Purpose:** Eight-slide project overview for demonstration and review.
+**الهاكاثون:** شِراع 2026  
+**النسخة النصية المرجعية:** 7 شرائح  
+**الغرض:** عرض الوظائف الموجودة فعلياً وحدودها وأدلة التحقق.
 
-## Presentation links
+## الروابط
+- [Google Slides — العرض الذي زوّد به صاحب المشروع](https://docs.google.com/presentation/d/1morbeeUdccHCHP_Hglh2rugI3OyEVNnT/edit?usp=sharing)
+- [تطبيق Streamlit](https://amp-trust-pharmacy-abdo.streamlit.app/)
+- [مستودع GitHub](https://github.com/alqayadhia123/AMP-Trust-Pharmacy)
 
-- [Google Slides — presentation supplied by the project owner](https://docs.google.com/presentation/d/1morbeeUdccHCHP_Hglh2rugI3OyEVNnT/edit?usp=sharing)
-- [Streamlit prototype](https://amp-trust-pharmacy-abdo.streamlit.app/)
-- [GitHub repository](https://github.com/alqayadhia123/AMP-Trust-Pharmacy)
+## بنية الشرائح المعتمدة
+1. **العنوان:** الثقة في الببتيدات — AMP-Trust Pharmacy.
+2. **المشكلة والمستفيدون:** تشتت فحص التسلسل وصعوبة تفسير الواصفات والخلط بين الحساب والدليل.
+3. **مسار التسلسل:** إدخال → تحقق → ProtParam → خمس واصفات → تقرير Markdown وCSV.
+4. **تدقيق الأدلة:** رفع CSV/TSV → سياق MIC والتسلسل والتكرار → SHA-256 → تقرير JSON.
+5. **الذكاء الاصطناعي والحوكمة:** Cent AI تفسير وصفي اختياري، ومدقق قواعدي محدود، ومراجعة بشرية.
+6. **التقنية والتحقق:** Streamlit وBiopython وpytest وGitHub Actions؛ تُدرج نتائج commit العرض فقط.
+7. **الحالة والحدود:** ما نُفذ وما لم ينفذ، والإفصاح عن خط الأساس السابق، والحدود العلمية.
 
-## Slide outline
+## الاتساق مع التنفيذ
+- التطبيق يحسب خمس واصفات من التسلسل ولا يتنبأ بالنشاط أو السمية.
+- Cent AI اختياري، ولا يُعرض استدعاؤه كناجح دون سجل تشغيل فعلي.
+- تدقيق CSV/TSV فحص بنية وسياق، وليس تصديقاً علمياً أو ترخيصياً.
+- تقرير تدقيق الملف JSON يتضمن SHA-256، ومعالجة الملف في الذاكرة.
+- لا توجد قاعدة أدلة دائمة أو RAG أو ربط آلي بـAPD6/DBAASP/CAMP أو وكيل مستقل.
 
-1. **Introduction:** AMP-Trust Pharmacy — computational framework for antimicrobial peptide screening and evidence-aware interpretation.
-2. **Problem:** fragmented sequence-analysis workflow and the risk of confusing calculated descriptors with biological evidence.
-3. **Beneficiaries:** pharmacy and peptide researchers, microbiology/biotechnology learners, universities and laboratories; research/education use only.
-4. **Solution workflow:** sequence input → validation → deterministic ProtParam descriptors → optional language explanation → rule checks and human review.
-5. **AI role and safeguards:** numerical calculations remain deterministic; Cent AI is an optional descriptive assistant; the current rule-based verifier has limited coverage.
-6. **Technology and validation:** Python, Streamlit, Biopython/ProtParam, optional Cent AI, GitHub, pytest and GitHub Actions; test standard, hydrophobic-rich and invalid sequences.
-7. **Current status and roadmap:** repository scaffold, prototype and Kaggle preparation notebooks exist; actual Kaggle data execution and research outcomes are not claimed without saved evidence.
-8. **Links and conclusion:** prototype, repository and the scientific boundary of the tool.
+## حالة الأصول
+- ملف PowerPoint قابل للتحرير الذي أُنشئ سابقاً في المحادثة ليس مرفوعاً إلى هذا المستودع.
+- رابط Google Slides مذكور من صاحب المشروع، لكن تعذر فحص محتوى الشرائح الفعلي في جلسة المراجعة الحالية؛ لذلك هذه الوثيقة هي مرجع نصي لمطابقة الشرائح وليست إثباتاً لتعديلها.
+- الشعار الأصلي لم يُستلم كملف في هذه المراجعة، ولا يجوز تقديم الشعار المؤقت على أنه الشعار الرسمي.
 
-## Scientific and evidence statement
-
-AMP-Trust currently calculates sequence descriptors. It does **not** establish antimicrobial activity, toxicity, safety, clinical efficacy, or therapeutic suitability. Do not present MIC/MBC values, model performance, Kaggle results, or candidate rankings unless supported by traceable experimental or execution evidence.
-
-## Branding note
-
-The generated draft uses a temporary text-and-vector project mark. The owner's original logo has not yet been received as a file, so it has not been represented as the official logo. Replace the temporary mark when the original asset is available.
-
-## Presentation file
-
-The editable PowerPoint draft was generated separately in this conversation. The GitHub connector available for this operation supports text-file commits but not binary PowerPoint uploads; therefore this document records the presentation and its links, but does not claim that a PPTX binary is stored in this repository.
+## الإفصاح العلمي والزمني
+لا يثبت AMP-Trust النشاط المضاد للميكروبات أو السمية أو السلامة أو الفعالية السريرية. كما أن نموذج Streamlit وتكامل Cent AI سبقا الهاكاثون؛ يجب الإفصاح عن خط الأساس السابق وإسناد أي إضافة لاحقة إلى commit موثق، وفق SHIRAA_INTEGRITY_AND_TIMELINE_AR.md.
