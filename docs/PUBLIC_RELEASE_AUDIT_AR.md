@@ -1,7 +1,7 @@
 # AMP-Trust — تدقيق ما قبل الإتاحة العامة
 
 **تاريخ التدقيق:** 23 نوفمبر 2026  
-**النطاق:** لقطة الفرع `audit/amp-trust-p0` عند commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce` (23 نوفمبر 2026).  
+**النطاق:** لقطة الفرع `audit/amp-trust-p0` عند commit `21ec72243260ea7521b506517198a9f3a6118ae6` (23 نوفمبر 2026).  
 **الغرض:** تحديد ما إذا كان المستودع جاهزاً للتحويل من خاص إلى عام.  
 **القرار:** **غير جاهز للنشر العام بعد**. يبقى المستودع خاصاً إلى حين إغلاق الموانع أدناه وموافقة مالك المشروع.
 
@@ -91,13 +91,12 @@
 
 ## 6. نتيجة فحص CI
 
-على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce`:
-- GitHub Actions run `45091180468`: **success**.
-- تثبيت الاعتماديات: نجح.
-- `python -m compileall -q app.py src`: نجح.
-- `python -m pytest -q`: **30 passed in 0.98s**.
+على commit `21ec72243260ea7521b506517198a9f3a6118ae6`:
+- GitHub Actions run `45091434522`: **success**.
+- تثبيت الاعتماديات و`python -m compileall -q app.py src`: نجحا.
+- `python -m pytest -q`: **30 passed in 0.77s**.
 
-رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091180468
+رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091434522
 
 نجاح الاختبارات لا يثبت خلوّ المستودع من الأسرار أو سلامة تراخيص البيانات.
 
@@ -121,15 +120,15 @@
 ### Gitleaks
 - التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382
 - نُفذ Gitleaks CLI على المراجع والالتزامات المتاحة بعد استرجاع تاريخ Git الكامل (`fetch-depth: 0`) واستخدام `--log-opts=--all`.
-- أحدث فحص على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce`: **98 commits scanned** و **no leaks found**.
-- روابط التشغيل الناجحة: [Push run](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629) و[PR run](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091180474).
+- أحدث فحص على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce`: **99 commits scanned** و **no leaks found**.
+- روابط التشغيل الناجحة: [Latest run](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091434526).
 - هذه النتيجة لا تغطي أسرار مزودي الخدمات المخزنة خارج GitHub، ولا تعني أن كل صيغة سر ممكنة ستُكتشف.
 
 ### SBOM وجرد تراخيص الحزم
 - نجح توليد CycloneDX SBOM وجرد تراخيص الحزم لبيئة التطبيق `requirements.txt` وبيئة البحث/Kaggle `requirements-p0.txt`.
-- أحدث آثار الفحص على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce` (workflow run `45091174629`):
-  - التطبيق: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629/artifacts/14781228461) — CycloneDX 1.6 وقائمة تراخيص الحزم.
-  - البحث/Kaggle: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629/artifacts/14781422606) — CycloneDX 1.6 وقائمة تراخيص الحزم.
+- أحدث آثار الفحص على commit `21ec72243260ea7521b506517198a9f3a6118ae6` (workflow run `45091434526`):
+  - التطبيق: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091434526/artifacts/14780934894) — CycloneDX 1.6 وقائمة تراخيص الحزم.
+  - البحث/Kaggle: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091434526/artifacts/14781132875) — CycloneDX 1.6 وقائمة تراخيص الحزم.
 - لم تظهر حقول ترخيص فارغة في سجلات الحزم المستخرجة.
 - تتضمن القوائم تراخيص MIT وBSD وApache، إضافة إلى MPL-2.0 وPSF وISC وBiopython License Agreement وتعبيرات متعددة التراخيص. لم تظهر تراخيص GPL/AGPL في هاتين القائمتين.
 - سجل Biopython يظهر `LicenseRef-Biopython-License-Agreement`؛ يجب المحافظة على إشعارات حقوق النشر والإذن في الوثائق الداعمة وعدم استخدام أسماء المساهمين للترويج دون إذن. راجع [نص الترخيص الرسمي](https://github.com/biopython/biopython/blob/master/LICENSE.rst).
