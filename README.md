@@ -120,3 +120,5 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [قائمة التحقق قبل التسليم النهائي](docs/FINAL_SUBMISSION_CHECKLIST_AR.md)
 - [حزمة مصادر NotebookLM وأوامر إعداد المواد](docs/NOTEBOOKLM_SOURCE_GUIDE_AR.md)
 - [وثيقة جاهزية المشروع والأدلة](docs/HACKATHON_READINESS_AR.md)
+
+- [تدقيق ما قبل الإتاحة العامة: الأسرار والبيانات والتراخيص](docs/PUBLIC_RELEASE_AUDIT_AR.md)
