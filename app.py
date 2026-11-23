@@ -53,7 +53,7 @@ def _make_report(analysis: dict, ai_text: str | None) -> str:
 - وقت التحليل: {analysis['created_at']}
 - حالة التقرير: {report_status}
 - طول التسلسل: {len(analysis['sequence'])} حمضاً أمينياً
-- التسلسل: \`{analysis['sequence']}\`
+- التسلسل: `{analysis['sequence']}`
 
 ## الواصفات المحسوبة
 
