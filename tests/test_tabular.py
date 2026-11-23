@@ -32,9 +32,9 @@ def test_tabular_audit_preserves_mic_qualifier_and_flags_bad_value(tmp_path: Pat
 def test_tabular_audit_excludes_log_transformed_mic_from_raw_measurements(tmp_path: Path):
     source = tmp_path / "transformed.csv"
     source.write_text(
-        "SEQUENCE,MIC_μgml,MIC_microM,neg_log_mic_microM\\n"
-        "ACD,1.0,2.0,-0.30103\\n"
-        "EFG,2.0,4.0,-0.60206\\n",
+        "SEQUENCE,MIC_μgml,MIC_microM,neg_log_mic_microM\n"
+        "ACD,1.0,2.0,-0.30103\n"
+        "EFG,2.0,4.0,-0.60206\n",
         encoding="utf-8",
     )
     result = audit_delimited_file(source)
