@@ -133,7 +133,6 @@ with st.sidebar:
         st.success("يوجد تحليل في الجلسة الحالية")
     else:
         st.info("بانتظار إدخال تسلسل")
-    detail_level = st.selectbox("مستوى الشرح", ["مبسط", "علمي", "تقني"], index=1)
     enable_ai = st.toggle("إتاحة التفسير عبر Cent AI", value=False)
     st.caption("لا يتم إرسال التسلسل إلى Cent AI إلا عند طلب التفسير صراحةً.")
     st.divider()
