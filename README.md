@@ -100,3 +100,10 @@ Before enabling any model inference, document the target-label definition, train
 ## Data availability and artifact policy
 
 Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other third-party resources are not redistributed here by default. Users must obtain source data under the applicable terms and verify whether derived data may be shared. The artifact manifest records reported local outputs but does not claim that their hashes, contents, licenses, or scientific validity have been independently verified.
+
+## Hackathon workshop deliverables (Arabic)
+
+- [Workshop 01 — Project Definition Canvas](docs/PROJECT_DEFINITION_CANVAS_AR.md)
+- [Workshop 02 — Solution Blueprint](docs/SOLUTION_BLUEPRINT_AR.md)
+- [Workshop 03 — Working Prototype and Test Scenarios](docs/WORKING_PROTOTYPE_AR.md)
+- [Hackathon Readiness and Evidence Checklist](docs/HACKATHON_READINESS_AR.md)
