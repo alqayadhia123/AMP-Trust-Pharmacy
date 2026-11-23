@@ -10,6 +10,7 @@ import streamlit as st
 
 from src.workflow.orchestrator import run_analysis_workflow, verify_ai_stage
 from src.preprocessing.evidence_audit import audit_uploaded_evidence
+from src.reporting.evidence_passport import create_evidence_passport
 
 DESCRIPTOR_HELP = {
     "Molecular weight (Da)": ("الوزن الجزيئي", "Da", "الكتلة الجزيئية المحسوبة من تسلسل الأحماض الأمينية."),
@@ -295,6 +296,23 @@ if analysis:
             file_name="amp_trust_analysis_report.md",
             mime="text/markdown",
             type="primary",
+        )
+        passport = create_evidence_passport(analysis)
+        passport_json = json.dumps(passport, ensure_ascii=False, indent=2, allow_nan=False)
+        st.markdown("### AMP Evidence Passport | جواز الأدلة")
+        st.info(
+            "سجل قابل للتنزيل لبصمة التسلسل ومحرك الحساب والواصفات وحالة التحقق. "
+            "لا يتضمن التسلسل الخام ولا يثبت نشاطاً أو سلامة بيولوجية."
+        )
+        st.caption(
+            f"بصمة الجواز SHA-256: {passport['passport_sha256']} · "
+            f"حالة الأدلة التجريبية: {passport['experimental_evidence']['status']}"
+        )
+        st.download_button(
+            "تنزيل جواز الأدلة JSON",
+            data=passport_json.encode("utf-8"),
+            file_name="amp_trust_evidence_passport.json",
+            mime="application/json",
         )
         st.markdown("**سجل المراحل المنفذة فعلياً**")
         st.dataframe(
