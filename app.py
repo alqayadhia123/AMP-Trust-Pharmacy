@@ -181,8 +181,8 @@ if analysis:
     st.caption(f"وقت التحليل: {analysis['created_at']} · طول التسلسل: {len(analysis['sequence'])} amino acids")
     st.code(analysis["sequence"], language=None)
 
-    overview_tab, descriptor_tab, evidence_tab, ai_tab, verification_tab, report_tab = st.tabs(
-        ["نظرة عامة", "الخصائص المحسوبة", "الأدلة العلمية", "التفسير الذكي", "التحقق والحوكمة", "التقرير وسجل التنفيذ"]
+    overview_tab, descriptor_tab, ai_tab, verification_tab, report_tab = st.tabs(
+        ["نظرة عامة", "الخصائص المحسوبة", "التفسير الذكي", "التحقق والحوكمة", "التقرير وسجل التنفيذ"]
     )
 
     with overview_tab:
@@ -222,77 +222,6 @@ if analysis:
             mime="text/csv",
         )
         st.warning("مؤشر عدم الاستقرار وGRAVY وpI لا تثبت وحدها النشاط الحيوي أو الثبات داخل الجسم أو السلامة.")
-
-    with evidence_tab:
-        st.subheader("تدقيق ملف الأدلة التجريبية")
-        st.write(
-            "ارفع ملف CSV أو TSV تملكه لتدقيق بنيته وسياق قياسات MIC. "
-            "لا يتصل هذا التبويب بقواعد APD6 أو DBAASP أو CAMP ولا ينشئ قياسات مفقودة."
-        )
-        uploaded_evidence = st.file_uploader(
-            "ملف قياسات أو بيانات ببتيدات (CSV / TSV)",
-            type=["csv", "tsv"],
-            key="evidence_table_upload",
-            help="UTF-8 فقط، بحد أقصى 10 MiB. يفضّل تضمين sequence وMIC وunit وorganism وassay_method وsource_record_id أو citation.",
-        )
-        if uploaded_evidence is not None:
-            try:
-                evidence_result = audit_uploaded_evidence(
-                    uploaded_evidence.name,
-                    uploaded_evidence.getvalue(),
-                )
-            except ValueError as exc:
-                st.error(str(exc))
-            else:
-                st.warning(
-                    "هذا فحص بنية واكتمال سياق فقط؛ لا يصادق على مصدر البيانات أو ترخيصها "
-                    "ولا يثبت صحة القياس أو النشاط البيولوجي."
-                )
-                e1, e2, e3, e4 = st.columns(4)
-                e1.metric("عدد السجلات", evidence_result["row_count"])
-                e2.metric("سجلات مكتملة السياق", evidence_result["rows_with_complete_context_and_parseable_values"])
-                e3.metric("سجلات تحتاج مراجعة", evidence_result["rows_needing_review"])
-                e4.metric("مجموعات التسلسل المكرر", evidence_result["duplicate_sequence_groups"])
-                st.caption(
-                    f"قيم MIC غير القابلة للتحليل: {evidence_result['invalid_mic_values']} · "
-                    f"تسلسلات غير قياسية/ملتبسة: {evidence_result['invalid_or_ambiguous_sequences']}"
-                )
-                if evidence_result["rows_needing_review"]:
-                    st.error("توجد سجلات ناقصة السياق أو ذات قيم/تسلسلات غير صالحة؛ راجعها قبل أي تحليل لاحق.")
-                else:
-                    st.success("اكتمل فحص الحقول المطلوبة والقيم القابلة للتحليل؛ المراجعة العلمية للمصدر والقياسات ما زالت مطلوبة.")
-                st.dataframe(evidence_result["preview_rows"], hide_index=True, use_container_width=True)
-                with st.expander("تفاصيل التتبع والحقول"):
-                    st.json({
-                        "sha256": evidence_result["sha256"],
-                        "column_mapping": evidence_result["column_mapping"],
-                        "required_context_fields": evidence_result["required_context_fields"],
-                        "scientific_validation": evidence_result["scientific_validation"],
-                        "source_authentication": evidence_result["source_authentication"],
-                        "license_review": evidence_result["license_review"],
-                        "unit_harmonization": evidence_result["unit_harmonization"],
-                        "persistence": evidence_result["persistence"],
-                    })
-                st.download_button(
-                    "تنزيل تقرير تدقيق الملف JSON",
-                    data=json.dumps(evidence_result, ensure_ascii=False, indent=2).encode("utf-8"),
-                    file_name="amp_trust_evidence_audit.json",
-                    mime="application/json",
-                )
-                st.caption(
-                    "تُعالج البايتات في ذاكرة جلسة التطبيق دون كتابة الملف إلى قرص أو قاعدة بيانات "
-                    "بواسطة وظيفة التدقيق هذه. راجع سياسة الاستضافة قبل رفع بيانات مقيدة."
-                )
-        else:
-            st.info("لم يتم رفع ملف. يمكنك مواصلة تحليل التسلسل دون بيانات خارجية.")
-        st.divider()
-        st.subheader("مصادر قواعد البيانات")
-        st.markdown(
-            "- APD/APD6: https://aps.unmc.edu/AP  \n"
-            "- DBAASP: https://dbaasp.org/  \n"
-            "- CAMP: http://www.camp.bicnirrh.res.in/"
-        )
-        st.caption("لا يُعد غياب سجل أو قياس في مصدر متاح دليلاً على عدم النشاط أو السلامة.")
 
     with ai_tab:
         st.subheader("تفسير مساعد عبر Cent AI")
@@ -394,6 +323,64 @@ else:
         col_b.metric("عدد الواصفات", "5")
         col_c.metric("حالة الأدلة", "غير موصولة")
         st.caption("يمكنك استخدام النسخة الحالية دون Cent AI؛ الحسابات الأساسية لا تعتمد على خدمة خارجية.")
+
+with st.expander("تدقيق ملف الأدلة التجريبية (CSV / TSV)", expanded=False):
+    st.write(
+        "ارفع ملفاً تملكه لتدقيق بنيته وسياق قياسات MIC. لا يتصل هذا القسم بقواعد APD6 أو DBAASP أو CAMP."
+    )
+    uploaded_evidence = st.file_uploader(
+        "ملف قياسات أو بيانات ببتيدات",
+        type=["csv", "tsv"],
+        key="evidence_table_upload",
+        help="UTF-8 فقط، بحد أقصى 10 MiB. يفضّل تضمين sequence وMIC وunit وorganism وassay_method وsource_record_id أو citation.",
+    )
+    if uploaded_evidence is not None:
+        try:
+            evidence_result = audit_uploaded_evidence(uploaded_evidence.name, uploaded_evidence.getvalue())
+        except ValueError as exc:
+            st.error(str(exc))
+        else:
+            st.warning(
+                "هذا فحص بنية واكتمال سياق فقط؛ لا يصادق على مصدر البيانات أو ترخيصها "
+                "ولا يثبت صحة القياس أو النشاط البيولوجي."
+            )
+            e1, e2, e3, e4 = st.columns(4)
+            e1.metric("عدد السجلات", evidence_result["row_count"])
+            e2.metric("سجلات مكتملة السياق", evidence_result["rows_with_complete_context_and_parseable_values"])
+            e3.metric("سجلات تحتاج مراجعة", evidence_result["rows_needing_review"])
+            e4.metric("مجموعات التسلسل المكرر", evidence_result["duplicate_sequence_groups"])
+            st.caption(
+                f"قيم MIC غير القابلة للتحليل: {evidence_result['invalid_mic_values']} · "
+                f"تسلسلات غير قياسية/ملتبسة: {evidence_result['invalid_or_ambiguous_sequences']}"
+            )
+            if evidence_result["rows_needing_review"]:
+                st.error("توجد سجلات ناقصة السياق أو ذات قيم/تسلسلات غير صالحة؛ راجعها قبل أي تحليل لاحق.")
+            else:
+                st.success("اكتمل فحص الحقول المطلوبة والقيم القابلة للتحليل؛ المراجعة العلمية للمصدر والقياسات ما زالت مطلوبة.")
+            st.dataframe(evidence_result["preview_rows"], hide_index=True, use_container_width=True)
+            with st.expander("تفاصيل التتبع والحقول"):
+                st.json({
+                    "sha256": evidence_result["sha256"],
+                    "column_mapping": evidence_result["column_mapping"],
+                    "required_context_fields": evidence_result["required_context_fields"],
+                    "scientific_validation": evidence_result["scientific_validation"],
+                    "source_authentication": evidence_result["source_authentication"],
+                    "license_review": evidence_result["license_review"],
+                    "unit_harmonization": evidence_result["unit_harmonization"],
+                    "persistence": evidence_result["persistence"],
+                })
+            st.download_button(
+                "تنزيل تقرير تدقيق الملف JSON",
+                data=json.dumps(evidence_result, ensure_ascii=False, indent=2).encode("utf-8"),
+                file_name="amp_trust_evidence_audit.json",
+                mime="application/json",
+            )
+            st.caption(
+                "تُعالج البايتات في ذاكرة جلسة التطبيق دون كتابة الملف إلى قرص أو قاعدة بيانات "
+                "بواسطة وظيفة التدقيق هذه. راجع سياسة الاستضافة قبل رفع بيانات مقيدة."
+            )
+    else:
+        st.info("لم يتم رفع ملف. يمكنك مواصلة تحليل التسلسل دون بيانات خارجية.")
 
 st.divider()
 st.caption(
