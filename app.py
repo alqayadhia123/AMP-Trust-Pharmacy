@@ -118,8 +118,8 @@ if "ai_error" not in st.session_state:
     st.session_state["ai_error"] = None
 
 with st.sidebar:
-    st.markdown("## 🧬 AMP-Trust")
-    st.caption("Research workspace · Prototype")
+    st.markdown("## 🧬 الثقة في الببتيدات")
+    st.caption("AMP-Trust Pharmacy · Research workspace · Prototype")
     st.divider()
     st.markdown("**حالة مساحة العمل**")
     if st.session_state["analysis"]:
@@ -138,7 +138,7 @@ with st.sidebar:
         st.rerun()
 
 st.markdown('<div class="amp-kicker">BIOINFORMATICS · PEPTIDE RESEARCH</div>', unsafe_allow_html=True)
-st.title("AMP-Trust Pharmacy")
+st.title("الثقة في الببتيدات | AMP-Trust Pharmacy")
 st.markdown('<div class="amp-subtitle">From Peptide Sequences to Evidence-Aware Insights</div>', unsafe_allow_html=True)
 st.write(
     "منصة بحثية مساعدة لتحليل تسلسلات الببتيدات وحساب خصائصها الفيزيائية والكيميائية، "
