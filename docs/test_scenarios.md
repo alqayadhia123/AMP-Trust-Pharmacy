@@ -101,6 +101,8 @@ The original supplied values for molecular weight, instability index, and GRAVY 
 
 ### CI evidence
 
+The successful CI runs below tested source commit `9d96d6d6ed0b4cc434f2c920b94b93678268d673`. The later branch-head commit `c03dfb2493bd2a5caac6a3e8593ca36276615665` changes only this Markdown evidence record; it does not change application or test code.
+
 - **P0 tests:** [GitHub Actions run 45129491400](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45129491400) — success; Python 3.11.18; 45 tests passed in 0.98 seconds; application/source compilation passed.
 - **Security and dependency audit:** [GitHub Actions run 45129491406](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45129491406) — all jobs succeeded, including full-history Gitleaks scan and SBOM/license inventory generation.
 
