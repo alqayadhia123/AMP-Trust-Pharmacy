@@ -359,16 +359,7 @@ with st.expander("تدقيق ملف الأدلة التجريبية (CSV / TSV)"
                 st.success("اكتمل فحص الحقول المطلوبة والقيم القابلة للتحليل؛ المراجعة العلمية للمصدر والقياسات ما زالت مطلوبة.")
             st.dataframe(evidence_result["preview_rows"], hide_index=True, use_container_width=True)
             with st.expander("تفاصيل التتبع والحقول"):
-                st.json({
-                    "sha256": evidence_result["sha256"],
-                    "column_mapping": evidence_result["column_mapping"],
-                    "required_context_fields": evidence_result["required_context_fields"],
-                    "scientific_validation": evidence_result["scientific_validation"],
-                    "source_authentication": evidence_result["source_authentication"],
-                    "license_review": evidence_result["license_review"],
-                    "unit_harmonization": evidence_result["unit_harmonization"],
-                    "persistence": evidence_result["persistence"],
-                })
+                st.json(evidence_result)
             st.download_button(
                 "تنزيل تقرير تدقيق الملف JSON",
                 data=json.dumps(evidence_result, ensure_ascii=False, indent=2).encode("utf-8"),
