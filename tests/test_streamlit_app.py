@@ -13,7 +13,7 @@ VALID_EVIDENCE_CSV = (
 
 def test_streamlit_sequence_and_evidence_audit_user_flow():
     """Exercise the rendered Streamlit UI, not only the underlying Python functions."""
-    app = AppTest.from_file("app.py").run(timeout=30)
+    app = AppTest.from_file("../app.py").run(timeout=30)
     assert not app.exception
     assert app.title[0].value == "الثقة في الببتيدات | AMP-Trust Pharmacy"
 
