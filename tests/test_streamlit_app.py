@@ -31,6 +31,7 @@ def test_streamlit_sequence_and_evidence_audit_user_flow():
     assert expected_metrics.issubset({metric.label for metric in app.metric})
     assert any("اكتمل سير التحليل الحسابي الأساسي" in item.value for item in app.success)
 
+    app.expander[-1].expand().run(timeout=30)
     app.file_uploader(key="evidence_table_upload").upload(
         "functional-smoke.csv",
         VALID_EVIDENCE_CSV,
