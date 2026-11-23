@@ -30,6 +30,11 @@ def test_streamlit_sequence_and_evidence_audit_user_flow():
     assert expected_metrics.issubset({metric.label for metric in app.metric})
     assert any("اكتمل سير التحليل الحسابي الأساسي" in item.value for item in app.success)
 
+    passport_buttons = [button.label for button in app.get("download_button")]
+    assert "تنزيل جواز الأدلة JSON" in passport_buttons
+    passport_section = "\n".join(item.value for item in app.info)
+    assert "لا يتضمن التسلسل الخام" in passport_section
+
     app.file_uploader(key="evidence_table_upload").upload(
         "amp_trust_smoke_test.csv",
         VALID_EVIDENCE_CSV,
