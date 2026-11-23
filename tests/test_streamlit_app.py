@@ -39,7 +39,8 @@ def test_streamlit_sequence_and_evidence_audit_user_flow():
 
     assert not app.exception
     assert app.json, "The evidence audit JSON summary should be visible after upload."
-    audit_report = app.json[-1].value
+    audit_payload = app.json[-1].value
+    audit_report = json.loads(audit_payload) if isinstance(audit_payload, str) else audit_payload
     assert audit_report["row_count"] == 1
     assert audit_report["rows_needing_review"] == 0
     assert audit_report["preview_rows"][0]["mic_raw"] == ">32"
