@@ -324,7 +324,7 @@ else:
         col_c.metric("حالة الأدلة", "غير موصولة")
         st.caption("يمكنك استخدام النسخة الحالية دون Cent AI؛ الحسابات الأساسية لا تعتمد على خدمة خارجية.")
 
-with st.expander("تدقيق ملف الأدلة التجريبية (CSV / TSV)", expanded=False):
+with st.expander("تدقيق ملف الأدلة التجريبية (CSV / TSV)", expanded=True):
     st.write(
         "ارفع ملفاً تملكه لتدقيق بنيته وسياق قياسات MIC. لا يتصل هذا القسم بقواعد APD6 أو DBAASP أو CAMP."
     )
