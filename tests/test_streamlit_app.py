@@ -6,8 +6,8 @@ from streamlit.testing.v1 import AppTest
 
 
 VALID_EVIDENCE_CSV = (
-    "sequence,mic,unit,organism,assay_method,source_reference\\n"
-    "ACDEFGHIK,>32,ug/mL,E. coli,broth microdilution,TEST-RECORD-01\\n"
+    "sequence,mic,unit,organism,assay_method,source_reference\n"
+    "ACDEFGHIK,>32,ug/mL,E. coli,broth microdilution,TEST-RECORD-01\n"
 ).encode("utf-8")
 
 
