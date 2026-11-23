@@ -1,7 +1,7 @@
 # AMP-Trust — تدقيق ما قبل الإتاحة العامة
 
 **تاريخ التدقيق:** 23 نوفمبر 2026  
-**النطاق:** لقطة الفرع `audit/amp-trust-p0` عند commit `6bfe930bd4d487e785babda15a632ebe58086dbb`  
+**النطاق:** لقطة الفرع `audit/amp-trust-p0` عند commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce` (23 نوفمبر 2026).  
 **الغرض:** تحديد ما إذا كان المستودع جاهزاً للتحويل من خاص إلى عام.  
 **القرار:** **غير جاهز للنشر العام بعد**. يبقى المستودع خاصاً إلى حين إغلاق الموانع أدناه وموافقة مالك المشروع.
 
@@ -12,7 +12,7 @@
 - ملف `.gitignore` يستثني `.env` وملفات Streamlit secrets وملفات Kaggle الشائعة ومجلدات البيانات الخام/المعالجة.
 - لا توجد في شجرة الملفات الحالية ملفات CSV/FASTA لبيانات APD/DBAASP/CAMP ولا أوزان نموذج مدرب. ويؤكد `reports/FILE_MANIFEST.md` أن الملفات المشتقة المشار إليها محجوبة أو غير موجودة في المستودع، مع بقاء مصدرها وتراخيص إعادة توزيعها قيد المراجعة.
 - لا يوجد ملف ترخيص للمشروع (`LICENSE`) في جذر المستودع.
-- نُفذ فحص Gitleaks لتاريخ Git المتاح عبر المراجع المسترجعة في CI؛ فحص 30 commit ولم يعثر على تسريبات. يظل ذلك فحصاً آلياً وفق قواعد Gitleaks الافتراضية، وليس ضماناً مطلقاً أو مراجعة لكل أسرار الخدمات الخارجية.
+- نُفذ فحص Gitleaks CLI على جميع المراجع القابلة للوصول في CI باستخدام `fetch-depth: 0` و`--log-opts=--all`؛ فحص أحدث تشغيل **98 commit** ولم يعثر على تسريبات. يظل ذلك فحصاً آلياً وفق قواعد Gitleaks، وليس ضماناً مطلقاً أو مراجعة لكل أسرار الخدمات الخارجية.
 - توجد قيود/تعارضات في شروط إعادة استخدام قواعد البيانات؛ لا يجوز نشر أي استخراج أو مشتق منها قبل حسم شروط كل مصدر.
 
 ## 2. فحص الأسرار والاعتمادات
@@ -81,7 +81,7 @@
 - لا يوجد ملف `LICENSE` في جذر المستودع.
 - لا يجوز افتراض أن المشروع MIT أو Apache أو GPL دون قرار صريح من مالك حقوق الشيفرة.
 - ملفا `requirements.txt` و`requirements-p0.txt` يحددان نطاقات إصدارات، لا قفل إصدارات كاملاً.
-- لم يُنشأ بعد SBOM أو تقرير تراخيص للاعتماديات المباشرة والانتقالية.
+- تم إنشاء CycloneDX SBOM وقوائم تراخيص الحزم المثبتة لبيئتي التطبيق والبحث/Kaggle، مع إرفاقها بتشغيل CI. هذه قوائم metadata وليست مراجعة قانونية مكتملة لكل اعتماد مباشر وانتقالي.
 
 ### المطلوب
 1. يختار مالك المشروع ترخيصاً للشيفرة بعد التأكد من ملكية جميع المساهمات والأصول.
@@ -91,26 +91,26 @@
 
 ## 6. نتيجة فحص CI
 
-على commit `6bfe930bd4d487e785babda15a632ebe58086dbb`:
-- GitHub Actions Run #51: **success**.
+على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce`:
+- GitHub Actions run `45091180468`: **success**.
 - تثبيت الاعتماديات: نجح.
-- `compileall`: نجح.
-- `pytest`: **30 passed in 0.71s**.
+- `python -m compileall -q app.py src`: نجح.
+- `python -m pytest -q`: **30 passed in 0.98s**.
 
-رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090599698
+رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091180468
 
 نجاح الاختبارات لا يثبت خلوّ المستودع من الأسرار أو سلامة تراخيص البيانات.
 
 ## 7. قائمة بوابات ما قبل الإتاحة العامة
 
-- [x] فحص تاريخ Git المتاح عبر المراجع المسترجعة باستخدام Gitleaks؛ النتيجة الأولية: لا تسريبات مكتشفة في 30 commit.
+- [x] فحص جميع المراجع/الالتزامات المتاحة في Git باستخدام Gitleaks؛ أحدث نتيجة: **98 commits scanned; no leaks found**.
 - [ ] تدوير أي اعتماد يكتشفه الفحص، إن وجد.
 - [ ] مراجعة أسرار الخدمات المستضافة دون كشف قيمها.
 - [ ] حسم شروط APD/APD6 وDBAASP وCAMP وUniProt لكل ملف/مشتق يراد نشره.
 - [ ] التأكد من عدم وجود بيانات أو ملفات مستخدمين أو سجلات تشغيل خاصة.
 - [ ] اختيار ترخيص الشيفرة بموافقة مالك الحقوق وإضافة `LICENSE`.
 - [x] توليد SBOM وجرد تراخيص الحزم لبيئتي التطبيق والبحث؛ تبقى مراجعة التوافق والترخيص الفعلي لكل حزمة.
-- [ ] إعادة فحص آخر commit وتشغيل الاختبارات.
+- [x] إعادة فحص آخر commit وتشغيل الاختبارات على `bfaa81f04cf765967f87f5f3fb3071f2812270ce`؛ الاختبارات 30/30 ناجحة وفحص الأسرار ناجح.
 - [ ] مراجعة إعدادات GitHub (الحماية، الفروع، Actions، الصلاحيات) قبل الإتاحة.
 - [ ] موافقة مالك المشروع الصريحة على تغيير المستودع إلى Public.
 
@@ -121,15 +121,15 @@
 ### Gitleaks
 - التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382
 - نُفذ Gitleaks CLI على المراجع والالتزامات المتاحة بعد استرجاع تاريخ Git الكامل (`fetch-depth: 0`) واستخدام `--log-opts=--all`.
-- أحدث فحص ناجح: **96 commits scanned** و **no leaks found**.
-- رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411
+- أحدث فحص على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce`: **98 commits scanned** و **no leaks found**.
+- روابط التشغيل الناجحة: [Push run](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629) و[PR run](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091180474).
 - هذه النتيجة لا تغطي أسرار مزودي الخدمات المخزنة خارج GitHub، ولا تعني أن كل صيغة سر ممكنة ستُكتشف.
 
 ### SBOM وجرد تراخيص الحزم
 - نجح توليد CycloneDX SBOM وجرد تراخيص الحزم لبيئة التطبيق `requirements.txt` وبيئة البحث/Kaggle `requirements-p0.txt`.
-- أحدث آثار الفحص على commit `018b9ce8bf5f3e8973cededebe817628c1a7ad80`:
-  - التطبيق: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411/artifacts/14781301848) — CycloneDX 1.6، و74 مكوناً، وسجل تراخيص 69 حزمة.
-  - البحث/Kaggle: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411/artifacts/14781571328) — CycloneDX 1.6، و60 مكوناً، وسجل تراخيص 55 حزمة.
+- أحدث آثار الفحص على commit `bfaa81f04cf765967f87f5f3fb3071f2812270ce` (workflow run `45091174629`):
+  - التطبيق: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629/artifacts/14781228461) — CycloneDX 1.6 وقائمة تراخيص الحزم.
+  - البحث/Kaggle: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091174629/artifacts/14781422606) — CycloneDX 1.6 وقائمة تراخيص الحزم.
 - لم تظهر حقول ترخيص فارغة في سجلات الحزم المستخرجة.
 - تتضمن القوائم تراخيص MIT وBSD وApache، إضافة إلى MPL-2.0 وPSF وISC وBiopython License Agreement وتعبيرات متعددة التراخيص. لم تظهر تراخيص GPL/AGPL في هاتين القائمتين.
 - سجل Biopython يظهر `LicenseRef-Biopython-License-Agreement`؛ يجب المحافظة على إشعارات حقوق النشر والإذن في الوثائق الداعمة وعدم استخدام أسماء المساهمين للترويج دون إذن. راجع [نص الترخيص الرسمي](https://github.com/biopython/biopython/blob/master/LICENSE.rst).
