@@ -297,8 +297,8 @@ if final_submitted:
         )
         percent = round(score / len(final_questions) * 100)
         st.metric("نتيجة الاختبار النهائي", f"{score} / {len(final_questions)}", f"{percent}%")
-        if percent >= 75:
-            st.success("اجتياز الاختبار وفق حد هذه الوحدة (75%).")
+        if percent >= 80:
+            st.success("اجتياز الاختبار وفق حد هذه الوحدة (80%؛ أي 7 إجابات صحيحة على الأقل من 8).")
         else:
             st.warning("لم يتحقق حد الاجتياز. راجع الدروس وأعد المحاولة.")
         with st.expander("مراجعة الإجابات والتفسيرات"):
