@@ -255,3 +255,20 @@ The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 1
 - Automated notebook validation: `tests/test_kaggle_reproducible_audit.py`.
 
 The notebook inventories user-attached Kaggle inputs, computes full SHA-256 hashes, inspects tabular schemas, audits FASTA symbols and parses MIC qualifiers conservatively. It deliberately blocks model training until provenance, label semantics and similarity-aware splitting have been reviewed. The separately supplied E. coli CSV passes internal schema/sequence/MIC/MW consistency checks but has not been biologically matched to APD6/DBAASP/CAMP; see `docs/ECOLI_TRAINING_SET_80_AR.md`. No APD6/DBAASP/CAMP run is claimed until actual Kaggle outputs are returned.
+
+
+## SHIRAA 2026 submission and governance pack
+
+The current working submission pack is maintained on branch `feature/amp-trust-academy-unit-01` and remains unmerged:
+
+- [Comprehensive submission dossier](docs/SHIRAA_SUBMISSION_DOSSIER_AR.md)
+- [Security, privacy and threat model](docs/SECURITY_PRIVACY_THREAT_MODEL_AR.md)
+- [Data sources and dataset register](docs/DATA_SOURCES_AND_DATASET_REGISTER_AR.md)
+- [Kaggle and NotebookLM execution guide](docs/KAGGLE_NOTEBOOKLM_EXECUTION_GUIDE_AR.md)
+- [Release gates and closure checklist](docs/RELEASE_GATES_AND_CLOSURE_AR.md)
+- [Demo script and judge Q&A](docs/DEMO_AND_JUDGE_QA_AR.md)
+- [AMP-Trust Academy Unit 01](pages/1_AMP_Trust_Academy.py)
+- [Unit 01 instructional design](docs/AMP_TRUST_ACADEMY_UNIT_01_AR.md)
+- [Dataset provenance registry](data/metadata/dataset_registry.csv)
+
+**Release warning:** the repository is private; do not submit its URL to judges until access is intentionally granted. The pre-hackathon prototype baseline and eligibility question are disclosed in the dossier. No merge, repository-publicity change, or deployment is implied by this documentation.
