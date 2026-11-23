@@ -251,3 +251,14 @@ Cent AI يقدم شرحاً لغوياً اختيارياً للواصفات ب�
 6. تشغيل Kaggle الفعلي وملفات validation غير مثبتة.
 
 لا تُرفع حالة المشروع إلى READY إلا بعد إغلاق كل بوابة بأثر قابل للمراجعة.
+
+
+## 17. أدلة CI على فرع الحزمة — 23 نوفمبر 2026
+
+على commit 2a0382c592730786c3fad18cbfd68abfdb9e643c:
+- P0 tests run 45252823232: success؛ compileall نجح؛ pytest: 64 passed, 3 warnings in 1.43s.
+- Security audit run 45252823172: success؛ Gitleaks فحص 183 commits ولم يجد leaks.
+- SBOM وlicense inventory نجحا لبيئتي Streamlit وKaggle.
+- artifacts: streamlit-app-sbom-and-licenses (14855523077) وresearch-kaggle-sbom-and-licenses (14857252557).
+
+هذه أدلة CI للـ commit المذكور فقط. لا تثبت اختبار واجهة حي أو اختبار اختراق أو حسم حقوق البيانات أو تشغيل Kaggle على ملفات MIC الفعلية. لا يزال قرار الإطلاق NOT READY حتى إغلاق بقية البوابات.
