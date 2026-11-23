@@ -55,7 +55,7 @@ All model comparisons must use the same pre-defined train/validation/test split.
 
 ## Repository structure
 
-- `app.py`, `requirements.txt`: initial Streamlit sequence-analysis prototype (descriptors only; no activity prediction).
+- `app.py`, `requirements.txt`: Streamlit prototype for sequence analysis, optional constrained explanation, and user-supplied evidence-table auditing (descriptors only; no activity prediction).
 - `notebooks/`: Kaggle inventory and data-audit notebooks currently tracked in Git.
 - `src/preprocessing/`: sequence, tabular-data, provenance, and MIC preprocessing utilities.
 - `config/`: data-source, preprocessing, model, and evaluation configuration.
@@ -150,6 +150,7 @@ The presentation overview is evidence-bounded and distinguishes implemented prot
 
 ## Benchmark sequence validation
 
+- [دليل تدقيق ملف الأدلة التجريبية CSV/TSV](docs/EVIDENCE_AUDIT_GUIDE_AR.md)
 - [ملاحظات مجموعة الاختبار المرجعية لتسلسلات الببتيدات](docs/BENCHMARK_DATASET_NOTES_AR.md)
 - `tests/test_sequences.py` يغطي تسلسلات الاختبار القياسية السبع، وتطبيع الأحرف الصغيرة، والأحماض الأمينية الملتبسة، والرموز غير الصالحة، وسلوك التسلسل القصير في مدقق الأبجدية الحالي.
 - القيم العددية المرسلة مع مجموعة الاختبار لا تُستخدم كقيم مرجعية مؤكدة قبل إعادة حسابها وتوثيق إصدار Biopython ومراجعة مصدر كل تسلسل.
@@ -161,6 +162,10 @@ Run the focused tests with:
 pytest -q tests/test_sequences.py tests/test_sequence_input.py
 ```
 
+
+## Evidence-table audit (new prototype capability)
+
+The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 10 MiB) and checks required context fields, sequence format, MIC parsing (preserving qualifiers such as `<` and `>`), duplicate sequences, and a SHA-256 fingerprint. It does not connect to APD6/DBAASP/CAMP, authenticate source records, review licenses, harmonize units, or validate biological claims. Uploaded bytes are processed in memory by this audit function; review hosting/session policies before uploading restricted data. See [the Arabic guide](docs/EVIDENCE_AUDIT_GUIDE_AR.md).
 
 ## Recorded test scenarios
 
