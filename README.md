@@ -74,6 +74,68 @@ pytest -q
 No license is assigned to third-party database contents. Review source terms before use. A project code license can be selected separately before public release.
 
 
+
+## AI use and reproducible local setup
+
+### What is computed without generative AI
+The application validates and normalizes the peptide input, then calculates five physicochemical descriptors with **Biopython / ProtParam**: molecular weight, theoretical pI, aromaticity, instability index, and GRAVY. These are computational descriptors, not experimental antimicrobial activity, toxicity, or safety results.
+
+### Optional Cent AI explanation
+Cent AI is called only after the user explicitly enables it and clicks **"اطلب تفسيراً وصفياً"**. The integration in `cent_ai.py` sends:
+- sequence length (number of residues);
+- the five calculated descriptor values.
+
+**The raw peptide sequence is not included in the Cent AI request payload.** Cent AI provides explanatory text only; it does not calculate or modify the descriptor values and is not an experimental evidence source. The returned text is passed through the project's limited rule-based checks and still requires human scientific review. Those checks are not comprehensive semantic fact-checking.
+
+### Run the Streamlit prototype locally
+
+Requirements: Python 3.10+ (use a compatible environment), Git, and internet access to install dependencies.
+
+```bash
+git clone https://github.com/alqayadhia123/AMP-Trust-Pharmacy.git
+cd AMP-Trust-Pharmacy
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The application can run its deterministic sequence-analysis workflow without Cent AI credentials. To enable optional explanation, configure `CENT_AI_API_KEY` and `CENT_AI_MODEL` through environment variables or Streamlit Secrets. Never place credentials in source files, notebooks, screenshots, commits, or issue comments.
+
+Example environment-variable setup (use your own secret value locally; do not paste it into GitHub):
+
+```bash
+export CENT_AI_API_KEY="YOUR_KEY"
+export CENT_AI_MODEL="YOUR_MODEL_ID"
+```
+
+For Streamlit Community Cloud, add the same names in the app's Secrets settings. The model identifier must be one supported by the Cent AI account. Requests are made to the Cent AI OpenAI-compatible API endpoint configured in `cent_ai.py`.
+
+### Evidence-table audit
+The separate evidence-table panel accepts user-supplied UTF-8 CSV/TSV files up to 10 MiB. It checks required context fields, sequence format, MIC parsing while preserving qualifiers such as `<` and `>`, duplicate sequences, and a SHA-256 fingerprint, and can export a JSON audit report. It does **not** authenticate source records, review licenses, harmonize units, validate scientific claims, or connect directly to APD6, DBAASP, or CAMP. Use only files you are authorized to process.
+
+### Tests
+
+```bash
+pytest -q
+```
+
+A passing test suite demonstrates only that the covered software tests passed for the tested commit; it does not establish biological validity or model performance.
+
+## Secrets, privacy, and contribution transparency
+
+- Do not commit API keys, passwords, access tokens, private user data, or restricted database exports.
+- Configure credentials only through environment variables or the hosting platform's secret manager.
+- The evidence-audit function processes the uploaded bytes in memory and does not write the upload to disk or a database through that function. This statement does not replace review of hosting-provider logs, session handling, or platform retention policies.
+- Declare third-party libraries, models, datasets, and reused code, and follow their licenses and citation requirements.
+- The repository has a pre-hackathon prototype baseline. See [the SHIRAA participation integrity and timeline disclosure](docs/SHIRAA_INTEGRITY_AND_TIMELINE_AR.md) and distinguish earlier work from changes made during the hackathon.
+- The repository's security-audit workflow is available under `.github/workflows/security-audit.yml`. Do not claim the repository is secret-free solely because the workflow exists; cite a successful scan of the exact submission commit.
+
+
 ## Web app (initial prototype)
 
 A Streamlit interface is provided in `app.py`. The current version performs:
@@ -163,7 +225,11 @@ pytest -q tests/test_sequences.py tests/test_sequence_input.py
 ```
 
 
-## SHIRAA 2026 participation integrity\n\n- [إفصاح العمل السابق والجدول الزمني وشروط المشاركة](docs/SHIRAA_INTEGRITY_AND_TIMELINE_AR.md). The repository contains a pre-hackathon prototype; disclose the baseline and confirm with the organizers that extending it is eligible.\n\n## Evidence-table audit (new prototype capability)
+## SHIRAA 2026 participation integrity
+
+- [إفصاح العمل السابق والجدول الزمني وشروط المشاركة](docs/SHIRAA_INTEGRITY_AND_TIMELINE_AR.md). The repository contains a pre-hackathon prototype; disclose the baseline and confirm with the organizers that extending it is eligible.
+
+## Evidence-table audit (new prototype capability)
 
 The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 10 MiB) and checks required context fields, sequence format, MIC parsing (preserving qualifiers such as `<` and `>`), duplicate sequences, and a SHA-256 fingerprint. It does not connect to APD6/DBAASP/CAMP, authenticate source records, review licenses, harmonize units, or validate biological claims. Uploaded bytes are processed in memory by this audit function; review hosting/session policies before uploading restricted data. Use the [blank upload template](examples/evidence_upload_template.csv) and see [the Arabic guide](docs/EVIDENCE_AUDIT_GUIDE_AR.md).
 
