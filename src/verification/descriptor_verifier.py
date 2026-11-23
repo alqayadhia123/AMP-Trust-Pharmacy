@@ -17,6 +17,17 @@ MIC_MBC_NUMBER = re.compile(
     r"\b(?:MIC|MBC)\b\s*(?:(?:value|of|is)\s*)?[:=]?\s*[<>≤≥]?\s*\d",
     re.IGNORECASE,
 )
+UNSUPPORTED_BIOLOGICAL_CLAIM = re.compile(
+    r"\b(?:is|are)\s+(?:antimicrobial|antibacterial|toxic|non-toxic|safe|effective)\b"
+    r"|\b(?:active|effective)\s+against\b"
+    r"|(?:فعال|فعّال)\s+ضد"
+    r"|(?:يثبت|يؤكد|يُظهر)\s+(?:الفعالية|النشاط\s+المضاد|السلامة|الأمان|السمية)",
+    re.IGNORECASE,
+)
+NEGATION_BEFORE_CLAIM = re.compile(
+    r"\b(?:not|no|cannot|without|does not|isn't)\b|لا\s+|ليس\s+|غير\s+|لا\s+يمكن|لا\s+يثبت|لا\s+توجد",
+    re.IGNORECASE,
+)
 
 
 def _number_of_decimals(token: str) -> int:
@@ -28,9 +39,10 @@ def verify_descriptor_output(
     descriptors: dict[str, float],
     ai_text: str | None = None,
 ) -> dict[str, Any]:
-    """Check computed outputs and, when present, named numeric claims in AI text.
+    """Check output integrity and a narrow set of explicit AI claims.
 
-    This is a narrow numeric consistency check, not semantic fact verification.
+    This is deterministic phrase/numeric screening, not comprehensive semantic
+    verification or evidence validation.
     """
     expected_keys = set(DESCRIPTOR_ALIASES)
     missing = sorted(expected_keys - set(descriptors))
@@ -44,6 +56,7 @@ def verify_descriptor_output(
         "descriptor_values_finite": not invalid,
         "ai_numeric_claims_consistent": True,
         "no_unverified_mic_mbc_values": True,
+        "no_flagged_positive_biological_claims": True,
     }
     if missing:
         issues.append("واصفات مفقودة: " + ", ".join(missing))
@@ -55,11 +68,22 @@ def verify_descriptor_output(
         if MIC_MBC_NUMBER.search(ai_text):
             checks["no_unverified_mic_mbc_values"] = False
             issues.append("يتضمن تفسير الذكاء الاصطناعي قيمة MIC/MBC رقمية دون سجل أدلة موثق مرتبط.")
+
+        for claim in UNSUPPORTED_BIOLOGICAL_CLAIM.finditer(ai_text):
+            preceding = ai_text[max(0, claim.start() - 48):claim.start()]
+            if not NEGATION_BEFORE_CLAIM.search(preceding):
+                checks["no_flagged_positive_biological_claims"] = False
+                issues.append(
+                    "رُصدت صياغة تقريرية عن النشاط أو الفعالية أو السمية أو السلامة؛ "
+                    "يلزم ربطها بدليل تجريبي ومراجعة بشرية."
+                )
+                break
+
         for descriptor, alias in DESCRIPTOR_ALIASES.items():
             if descriptor not in descriptors or not isinstance(descriptors[descriptor], (int, float)):
                 continue
             pattern = re.compile(
-                alias + r"[\s:=：]{0,24}" + NUMBER,
+                alias + r"(?:\s+(?:value|is|of|equals)\s*)?[\s:=：]{0,24}" + NUMBER,
                 re.IGNORECASE,
             )
             for match in pattern.finditer(ai_text):
