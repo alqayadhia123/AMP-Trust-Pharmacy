@@ -44,11 +44,25 @@ This is a computational/descriptive research and educational prototype. These ph
 
 | Descriptor | Supplied value | Evidence status |
 |---|---:|---|
-| Molecular weight | 2226.83 Da | Dataset-provided; not independently recalculated |
-| Theoretical pI | 5.52 | Dataset-provided; not independently recalculated |
-| Aromaticity | 0.200 | Dataset-provided; not independently recalculated |
-| Instability index | 10.50 | Dataset-provided; not independently recalculated |
-| GRAVY | 2.415 | Dataset-provided; not independently recalculated |
+| Molecular weight | 2226.83 Da | Original supplied value; inconsistent with independent recalculation |
+| Theoretical pI | 5.52 | Original supplied value; close to independent recalculation |
+| Aromaticity | 0.200 | Original supplied value; matches independent recalculation |
+| Instability index | 10.50 | Original supplied value; inconsistent with independent recalculation |
+| GRAVY | 2.415 | Original supplied value; inconsistent with independent recalculation |
+
+### Independent recalculation and discrepancy
+
+A separate local calculation using **Biopython 1.86** returned:
+
+| Descriptor | Recalculated value (Biopython 1.86) |
+|---|---:|
+| Molecular weight | 2192.8069 Da |
+| Theoretical pI | 5.5250 |
+| Aromaticity | 0.2000 |
+| Instability index | 5.2550 |
+| GRAVY | 3.4200 |
+
+The original supplied values for molecular weight, instability index, and GRAVY do not match this independent calculation. The recalculated values are version-labelled observations, not yet frozen golden values. The GitHub Actions run for the current branch installed Biopython 1.88 and verified finite descriptor outputs, but did not assert these exact numeric values. Recalculate under the CI version before setting version-specific regression expectations.
 
 ### Execution and acceptance criteria
 
@@ -58,7 +72,7 @@ This is a computational/descriptive research and educational prototype. These ph
 4. Compare unrounded values using documented tolerances. Treat the supplied values above as provisional comparison targets, not golden values, until independently reproduced.
 5. Confirm that the interface does not label high GRAVY or any other descriptor as proof of antimicrobial activity, toxicity, safety, or clinical suitability.
 
-**Evidence status:** This scenario is a prepared test specification. No application execution or independent numerical reproduction is claimed in this document.
+**Evidence status:** Automated unit coverage passed in GitHub Actions (run 45129491400): the sequence passed the standard-alphabet audit and produced finite descriptor values. This is code-level/unit-test evidence, not a manual end-to-end test of the deployed Streamlit interface. Numerical comparison above was independently performed locally with Biopython 1.86; it was not part of that CI run.
 
 ## Scenario 3: Malformed sequence input (`KWKLFKK123@VL`)
 
@@ -75,15 +89,20 @@ This is a computational/descriptive research and educational prototype. These ph
 4. Confirm that no valid-sequence success state or misleading descriptor result is displayed.
 5. Save the screenshot or test output, application version/commit, and execution date.
 
-**Evidence status:** The invalid-character expectation is consistent with the repository's current sequence-audit logic. The end-to-end application behavior has not been independently executed or verified here; attach runtime evidence before marking this scenario as passed.
+**Evidence status:** The invalid-character audit is covered by the passing GitHub Actions unit-test run 45129491400. The test confirms that digits and `@` are flagged and that the sequence fails the standard-only audit. Manual end-to-end behavior in the deployed Streamlit interface has not been verified.
 
 ## Scenario record status
 
 | Scenario | Current status | What is still needed |
 |---|---|---|
 | 1 — Standard reference peptide | Owner-reported application output recorded | Independent reproduction, environment/version record, and test evidence |
-| 2 — High-hydrophobicity stress case | Test specification prepared; reference values unverified | Run in the app and independently recalculate descriptors |
-| 3 — Malformed sequence input | Expected validation behavior documented from code inspection | End-to-end app test and saved execution evidence |
+| 2 — High-hydrophobicity stress case | Automated unit checks passed; independent local recalculation completed with Biopython 1.86; supplied values partly disproved | Recalculate under CI Biopython 1.88 and perform a manual app test |
+| 3 — Malformed sequence input | Automated invalid-character unit test passed | Perform a manual app test to verify the user-facing rejection path |
 
-Do not mark a scenario **Passed** until its execution evidence is attached and reviewed. A documented expectation, a supplied value, or a code-level inspection is not equivalent to a completed runtime test.
+### CI evidence
+
+- **P0 tests:** [GitHub Actions run 45129491400](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45129491400) — success; Python 3.11.18; 45 tests passed in 0.98 seconds; application/source compilation passed.
+- **Security and dependency audit:** [GitHub Actions run 45129491406](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45129491406) — all jobs succeeded, including full-history Gitleaks scan and SBOM/license inventory generation.
+
+A successful unit-test workflow does not prove the deployed UI path works end to end. Keep manual UI verification open until a dated screenshot or equivalent runtime record is attached.
 
