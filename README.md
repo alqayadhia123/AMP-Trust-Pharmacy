@@ -107,3 +107,15 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [Workshop 02 — Solution Blueprint](docs/SOLUTION_BLUEPRINT_AR.md)
 - [Workshop 03 — Working Prototype and Test Scenarios](docs/WORKING_PROTOTYPE_AR.md)
 - [Hackathon Readiness and Evidence Checklist](docs/HACKATHON_READINESS_AR.md)
+
+## مخرجات هاكاثون شراع 2026 — بالعربية
+
+- [الورشة 01 — تعريف المشكلة والقيمة](docs/PROJECT_DEFINITION_CANVAS_AR.md)
+- [الورشة 02 — المخطط الهندسي للحل](docs/SOLUTION_BLUEPRINT_AR.md)
+- [الورشة 03 — النموذج الأولي وسيناريوهات الاختبار](docs/WORKING_PROTOTYPE_AR.md)
+- [الورشة 04 — تقرير التقييم وخارطة التنفيذ](docs/VALIDATION_REPORT_AR.md)
+- [نموذج وصف المشروع للتسليم](docs/PROJECT_DESCRIPTION_AR.md)
+- [مخطط العرض التقديمي الأول (7 شرائح)](docs/PRESENTATION_OUTLINE_AR.md)
+- [نص الفيديو التوضيحي (2–3 دقائق)](docs/VIDEO_SCRIPT_AR.md)
+- [قائمة التحقق قبل التسليم النهائي](docs/FINAL_SUBMISSION_CHECKLIST_AR.md)
+- [وثيقة جاهزية المشروع والأدلة](docs/HACKATHON_READINESS_AR.md)
