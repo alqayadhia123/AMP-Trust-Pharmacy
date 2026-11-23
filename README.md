@@ -76,6 +76,8 @@ Kaggle working-directory outputs and trained weights are not assumed to be prese
 pytest -q
 ```
 
+Functional UI smoke test: `tests/test_streamlit_app.py`. The synthetic, non-experimental upload fixture is `examples/amp_trust_smoke_test.csv` and is explicitly labeled as non-experimental.
+
 ## License and data
 No license is assigned to third-party database contents. Review source terms before use. A project code license can be selected separately before public release.
 
