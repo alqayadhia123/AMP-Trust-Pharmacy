@@ -57,7 +57,7 @@ All model comparisons must use the same pre-defined train/validation/test split.
 
 - `app.py`, `requirements.txt`: Streamlit prototype for sequence analysis, optional constrained explanation, and user-supplied evidence-table auditing (descriptors only; no activity prediction).
 - `notebooks/`: Kaggle inventory and data-audit notebooks currently tracked in Git.
-- `src/preprocessing/ecoli_training_audit.py`: structural audit for the user-supplied E. coli comparison CSV.
+- `src/preprocessing/ecoli_training_audit.py`: structural, sequence, molecular-weight, and MIC unit-consistency audit for the user-supplied E. coli comparison CSV.
 - `docs/ECOLI_TRAINING_SET_80_AR.md`: source registration, initial file checks, and comparison safeguards for the E. coli dataset.
 - `src/preprocessing/`: sequence, tabular-data, provenance, and MIC preprocessing utilities.
 - `config/`: data-source, preprocessing, model, and evaluation configuration.
@@ -246,4 +246,4 @@ The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 1
 - [Arabic execution guide and scientific gates](docs/KAGGLE_REPRODUCIBLE_AUDIT_AR.md)
 - Automated notebook validation: `tests/test_kaggle_reproducible_audit.py`.
 
-The notebook inventories user-attached Kaggle inputs, computes full SHA-256 hashes, inspects tabular schemas, audits FASTA symbols and parses MIC qualifiers conservatively. It deliberately blocks model training until provenance, label semantics and similarity-aware splitting have been reviewed. No APD6/DBAASP/CAMP run is claimed until actual Kaggle outputs are returned.
+The notebook inventories user-attached Kaggle inputs, computes full SHA-256 hashes, inspects tabular schemas, audits FASTA symbols and parses MIC qualifiers conservatively. It deliberately blocks model training until provenance, label semantics and similarity-aware splitting have been reviewed. The separately supplied E. coli CSV passes internal schema/sequence/MIC/MW consistency checks but has not been biologically matched to APD6/DBAASP/CAMP; see `docs/ECOLI_TRAINING_SET_80_AR.md`. No APD6/DBAASP/CAMP run is claimed until actual Kaggle outputs are returned.
