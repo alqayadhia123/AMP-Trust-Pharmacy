@@ -3,18 +3,11 @@ from __future__ import annotations
 
 import csv
 import io
-import math
-import time
-from datetime import datetime, timezone
 
 import streamlit as st
 
-from src.preprocessing.descriptors import calculate_descriptors
-from src.preprocessing.sequences import normalize_sequence_input
 from src.workflow.orchestrator import run_analysis_workflow, verify_ai_stage
 
-STANDARD_AA = set("ACDEFGHIKLMNPQRSTVWY")
-MAX_LENGTH = 500
 DESCRIPTOR_HELP = {
     "Molecular weight (Da)": ("الوزن الجزيئي", "Da", "الكتلة الجزيئية المحسوبة من تسلسل الأحماض الأمينية."),
     "Theoretical pI": ("النقطة الأيزوكهربائية النظرية", "pH", "قيمة نظرية يكون عندها صافي الشحنة المحسوبة قريباً من الصفر."),
@@ -23,22 +16,6 @@ DESCRIPTOR_HELP = {
     "GRAVY": ("متوسط المحبة/الكراهية للماء", "قيمة حسابية", "متوسط معامل hydropathy لبقايا التسلسل."),
 }
 
-
-def validate_sequence(sequence: str) -> tuple[bool, str]:
-    if not sequence:
-        return False, "أدخل تسلسل ببتيد أولاً."
-    if len(sequence) < 2:
-        return False, "يجب أن يتكون التسلسل من حمضين أمينيين على الأقل."
-    if len(sequence) > MAX_LENGTH:
-        return False, f"الحد الأقصى المدعوم حالياً هو {MAX_LENGTH} حمضاً أمينياً."
-    invalid = sorted(set(sequence) - STANDARD_AA)
-    if invalid:
-        return False, "رموز غير مدعومة: " + ", ".join(invalid)
-    return True, ""
-
-
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def _make_csv(descriptors: dict[str, float]) -> bytes:
@@ -56,14 +33,24 @@ def _make_report(analysis: dict, ai_text: str | None) -> str:
         for name, value in analysis["descriptors"].items()
     )
     ai_section = ai_text if ai_text else "لم يُطلب تفسير Cent AI في هذه الجلسة."
+    verification = analysis.get("verification", {})
+    approval = verification.get("report_approval", "READY")
+    report_status = (
+        "مسودة محجوبة للمراجعة البشرية"
+        if approval == "BLOCKED_PENDING_HUMAN_REVIEW"
+        else "اجتاز الفحوص المحددة؛ المراجعة العلمية البشرية ما زالت مطلوبة"
+    )
+    issues = "\n".join(
+        f"- {issue}" for issue in verification.get("issues", [])
+    ) or "- لم تُرصد مشكلة ضمن نطاق الفحوص المحددة."
     events = "\n".join(
-        f"- {event['stage']}: {event['status']} ({event['duration_ms']:.1f} ms)"
+        f"- {event['stage']}: {event['status']} ({event['duration_ms']:.1f} ms) — {event.get('detail', '')}"
         for event in analysis["events"]
     )
     return f"""# AMP-Trust Pharmacy — تقرير تحليل تسلسل
 
 - وقت التحليل: {analysis['created_at']}
-- حالة التحقق: ناجح
+- حالة التقرير: {report_status}
 - طول التسلسل: {len(analysis['sequence'])} حمضاً أمينياً
 - التسلسل: \`{analysis['sequence']}\`
 
@@ -83,9 +70,12 @@ def _make_report(analysis: dict, ai_text: str | None) -> str:
 
 ## التحقق والحوكمة
 
+{issues}
+
+- نوع سير العمل: {analysis.get('workflow_type', 'غير محدد')}.
 - تم التحقق من رموز التسلسل وطوله قبل الحساب.
 - تم حساب الواصفات بواسطة Biopython/ProtParam.
-- لا توجد في هذه النسخة طبقة مستقلة للتحقق الدلالي من كل ادعاء لغوي.
+- فحص الادعاءات النصية محدود بقواعد رقمية وعبارات محددة؛ لا يوجد تحقق دلالي شامل أو تحقق من صحة المراجع.
 - لا تُفسر الواصفات بوصفها إثباتاً للنشاط المضاد للميكروبات أو السمية أو السلامة.
 
 ## الحدود العلمية
@@ -96,7 +86,6 @@ def _make_report(analysis: dict, ai_text: str | None) -> str:
 
 {events}
 """
-
 
 st.set_page_config(
     page_title="AMP-Trust Pharmacy",
@@ -289,6 +278,7 @@ if analysis:
             for issue in verification["issues"]:
                 st.warning(issue)
         st.caption("نطاق المدقق الحالي: اكتمال الواصفات، سلامة القيم العددية، ومطابقة الأرقام المسماة في نص AI، ورصد قيم MIC/MBC الرقمية غير المرتبطة بسجل أدلة.")
+        st.caption("فحص الادعاءات هنا قائم على قواعد وعبارات محددة، وليس فهماً دلالياً شاملاً أو مراجعة للمراجع العلمية.")
         st.warning("التحقق الدلالي الشامل من كل الادعاءات العلمية غير منفذ؛ المراجعة البشرية تظل إلزامية.")
 
     with report_tab:
