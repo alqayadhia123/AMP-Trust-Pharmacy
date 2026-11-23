@@ -1,3 +1,4 @@
+import math
 import pandas as pd
 import pytest
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
@@ -6,18 +7,19 @@ from src.preprocessing.ecoli_training_audit import audit_dataset
 
 
 def test_audit_dataset_reports_sequence_and_measurement_consistency(tmp_path):
-    sequence = "ACDE"
-    mw = ProteinAnalysis(sequence).molecular_weight() / 1000
-    mic_mass = 1.0
-    mic_um = mic_mass / mw
+    sequence_a, sequence_b = "ACDE", "KLV"
+    mw_a = ProteinAnalysis(sequence_a).molecular_weight() / 1000
+    mw_b = ProteinAnalysis(sequence_b).molecular_weight() / 1000
+    mic_mass_a, mic_mass_b = 1.0, 2.0
+    mic_um_a, mic_um_b = mic_mass_a / mw_a, mic_mass_b / mw_b
     path = tmp_path / "sample.csv"
     pd.DataFrame({
-        "SEQUENCE": [sequence, "KLV"],
+        "SEQUENCE": [sequence_a, sequence_b],
         "LENGTH": [4, 3],
-        "MIC_μgml": [mic_mass, 2.0],
-        "molecular_weight_kDa": [mw, ProteinAnalysis("KLV").molecular_weight()/1000],
-        "MIC_microM": [mic_um, 6.0],
-        "neg_log_mic_microM": [-__import__("math").log10(mic_um), -0.7781512504],
+        "MIC_μgml": [mic_mass_a, mic_mass_b],
+        "molecular_weight_kDa": [mw_a, mw_b],
+        "MIC_microM": [mic_um_a, mic_um_b],
+        "neg_log_mic_microM": [-math.log10(mic_um_a), -math.log10(mic_um_b)],
     }).to_csv(path, index=False)
 
     result = audit_dataset(path)
