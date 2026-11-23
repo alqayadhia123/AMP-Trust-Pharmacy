@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import io
+import time
 
 import streamlit as st
 
@@ -241,10 +242,17 @@ if analysis:
             st.caption("فعّل خيار Cent AI من الشريط الجانبي أولاً. لن يُرسل أي تسلسل تلقائياً.")
         else:
             if st.button("اطلب تفسيراً وصفياً", type="primary", key="request_ai_explanation"):
+                ai_started = time.perf_counter()
                 try:
                     from cent_ai import explain_descriptors
                     with st.spinner("جارٍ طلب تفسير وصفي من Cent AI..."):
                         explanation, request_cost = explain_descriptors(analysis["sequence"], values)
+                    analysis["events"].append({
+                        "stage": "Cent AI interpretation",
+                        "status": "نجاح",
+                        "duration_ms": round((time.perf_counter() - ai_started) * 1000, 3),
+                        "detail": "تم طلب التفسير صراحةً من المستخدم واستلام استجابة غير فارغة.",
+                    })
                     verification = verify_ai_stage(analysis, explanation)
                     st.session_state["ai_text"] = explanation
                     st.session_state["ai_error"] = None
@@ -252,6 +260,12 @@ if analysis:
                     if verification["status"] != "PASSED":
                         st.warning("اكتشف مدقق الأرقام تعارضاً أو قيمة MIC/MBC غير موثقة؛ لن يُعتمد التقرير النهائي قبل المراجعة البشرية.")
                 except Exception as exc:
+                    analysis["events"].append({
+                        "stage": "Cent AI interpretation",
+                        "status": "تعذر",
+                        "duration_ms": round((time.perf_counter() - ai_started) * 1000, 3),
+                        "detail": "تعذر إكمال الطلب؛ نتائج الحساب الأساسية محفوظة ولم تتأثر.",
+                    })
                     st.session_state["ai_text"] = None
                     st.session_state["ai_error"] = f"{type(exc).__name__}: تعذر إكمال طلب التفسير. تحقق من إعدادات Cent AI والاتصال."
             if st.session_state.get("ai_error"):
