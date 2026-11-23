@@ -127,9 +127,13 @@
 
 ### SBOM وجرد تراخيص الحزم
 - نجح توليد CycloneDX SBOM وجرد تراخيص الحزم لبيئة التطبيق `requirements.txt` وبيئة البحث/Kaggle `requirements-p0.txt`.
-- أثر التطبيق: [streamlit-app-sbom-and-licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382/artifacts/14780524769).
-- أثر البحث/Kaggle: [research-kaggle-sbom-and-licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382/artifacts/14781412254).
-- تم توليد الأثرين بنجاح ورفعهما كـ GitHub Actions artifacts، ولم تُضف ملفات SBOM إلى Git لتجنب تثبيت تقارير متغيرة قبل مراجعتها.
+- أحدث آثار الفحص على commit `018b9ce8bf5f3e8973cededebe817628c1a7ad80`:
+  - التطبيق: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411/artifacts/14781301848) — CycloneDX 1.6، و74 مكوناً، وسجل تراخيص 69 حزمة.
+  - البحث/Kaggle: [SBOM + licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411/artifacts/14781571328) — CycloneDX 1.6، و60 مكوناً، وسجل تراخيص 55 حزمة.
+- لم تظهر حقول ترخيص فارغة في سجلات الحزم المستخرجة.
+- تتضمن القوائم تراخيص MIT وBSD وApache، إضافة إلى MPL-2.0 وPSF وISC وBiopython License Agreement وتعبيرات متعددة التراخيص. لم تظهر تراخيص GPL/AGPL في هاتين القائمتين.
+- سجل Biopython يظهر `LicenseRef-Biopython-License-Agreement`؛ يجب المحافظة على إشعارات حقوق النشر والإذن في الوثائق الداعمة وعدم استخدام أسماء المساهمين للترويج دون إذن. راجع [نص الترخيص الرسمي](https://github.com/biopython/biopython/blob/master/LICENSE.rst).
+- هذه قوائم metadata للبيئات المثبتة، وقد تتضمن أدوات التدقيق المثبتة داخل بيئة CI؛ وهي ليست بديلاً عن مراجعة نصوص التراخيص والاعتمادات وشروط كل مكون. لم تُضف ملفات SBOM إلى Git.
 - تقارير الحزم الآلية تساعد على المراجعة، لكنها لا تحسم وحدها التوافق القانوني لكل اعتماد أو الترخيص النهائي للمشروع.
 
 ## 9. قرار التدقيق
