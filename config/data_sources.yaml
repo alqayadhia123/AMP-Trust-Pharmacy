@@ -18,6 +18,13 @@ sources:
     version: null
     retrieved_at: null
     citation: null
+  ecoli_training_set_80:
+    enabled: false
+    path: data/external/ecolitraining_set_80.csv
+    version: user_supplied_unverified
+    retrieved_at: null
+    citation: null
+    notes: Schema and internal MIC/MW consistency audited; organism/strain, assay provenance, and license are unverified; do not merge/train by default.
   uniprot:
     enabled: false
     path: /kaggle/input/
