@@ -71,6 +71,13 @@ All model comparisons must use the same pre-defined train/validation/test split.
 
 Kaggle working-directory outputs and trained weights are not assumed to be present in this repository. See the manifest for their current disposition.
 
+
+## SHIRAA 2026 presentation and evidence documents
+- [First presentation draft (7 slides)](docs/SHIRAA_FIRST_PRESENTATION_DRAFT_AR.md)
+- [Kaggle audit session record and limitations](docs/KAGGLE_SESSION_AUDIT_RECORD_AR.md)
+- [AMP-Trust Academy training models catalog](docs/TRAINING_MODELS_CATALOG_AR.md)
+- [Solution blueprint](docs/SOLUTION_BLUEPRINT_AR.md)
+
 ## Tests
 ```bash
 pytest -q
