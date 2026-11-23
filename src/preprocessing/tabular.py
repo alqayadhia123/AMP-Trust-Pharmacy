@@ -10,6 +10,16 @@ from .mic import parse_mic_value
 
 
 MIC_NAME_HINTS = ("mic", "minimum_inhibitory", "inhibitory_concentration")
+MIC_TRANSFORM_EXCLUSIONS = ("neg_log", "negative_log", "log_mic", "logmic", "p_mic", "pmic")
+
+
+def _is_raw_mic_column(normalized_name: str) -> bool:
+    """Avoid treating transformed outcomes (e.g. -log10 MIC) as raw MIC."""
+    compact = normalized_name.replace("_", "")
+    return (
+        any(hint in normalized_name for hint in MIC_NAME_HINTS)
+        and not any(token in normalized_name or token in compact for token in MIC_TRANSFORM_EXCLUSIONS)
+    )
 
 
 def sha256_file(path: str | Path, chunk_size: int = 1024 * 1024) -> str:
@@ -63,7 +73,7 @@ def audit_delimited_file(path: str | Path) -> dict[str, Any]:
     normalized_headers = {h: h.strip().lower().replace(" ", "_") for h in headers}
     mic_columns = [
         original for original, normalized in normalized_headers.items()
-        if any(hint in normalized for hint in MIC_NAME_HINTS)
+        if _is_raw_mic_column(normalized)
     ]
     sequence_columns = [
         original for original, normalized in normalized_headers.items()
