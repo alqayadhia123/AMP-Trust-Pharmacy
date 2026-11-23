@@ -2,7 +2,7 @@ name: Security and dependency audit
 
 on:
   push:
-    branches: [main, audit/amp-trust-p0]
+    branches: [main, audit/amp-trust-p0, feature/amp-trust-academy-unit-01]
   pull_request:
     branches: [main]
   workflow_dispatch:
