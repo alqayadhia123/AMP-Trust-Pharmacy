@@ -118,4 +118,5 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [مخطط العرض التقديمي الأول (7 شرائح)](docs/PRESENTATION_OUTLINE_AR.md)
 - [نص الفيديو التوضيحي (2–3 دقائق)](docs/VIDEO_SCRIPT_AR.md)
 - [قائمة التحقق قبل التسليم النهائي](docs/FINAL_SUBMISSION_CHECKLIST_AR.md)
+- [حزمة مصادر NotebookLM وأوامر إعداد المواد](docs/NOTEBOOKLM_SOURCE_GUIDE_AR.md)
 - [وثيقة جاهزية المشروع والأدلة](docs/HACKATHON_READINESS_AR.md)
