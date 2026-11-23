@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
 
-VALID_EVIDENCE_CSV = (
-    "sequence,mic,unit,organism,assay_method,source_reference\n"
-    "ACDEFGHIK,>32,ug/mL,E. coli,broth microdilution,TEST-RECORD-01\n"
-).encode("utf-8")
+VALID_EVIDENCE_CSV = (Path(__file__).resolve().parents[1] / "examples/amp_trust_smoke_test.csv").read_bytes()
 
 
 def test_streamlit_sequence_and_evidence_audit_user_flow():
