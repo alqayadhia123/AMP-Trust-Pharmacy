@@ -122,3 +122,17 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - [وثيقة جاهزية المشروع والأدلة](docs/HACKATHON_READINESS_AR.md)
 
 - [تدقيق ما قبل الإتاحة العامة: الأسرار والبيانات والتراخيص](docs/PUBLIC_RELEASE_AUDIT_AR.md)
+
+## Kaggle preparation status
+
+تم تجهيز جزء من مسار المشروع للعمل على Kaggle Notebooks:
+- `notebooks/00_kaggle_inventory.ipynb`: فحص البيئة وجرد ملفات `/kaggle/input` و`/kaggle/working` مع حساب SHA-256.
+- `notebooks/01_data_audit.ipynb`: تدقيق أولي لملفات FASTA وCSV/TSV والتسلسلات والتكرارات وقياسات MIC.
+- `reports/FILE_MANIFEST.md`: سجل بالملفات المبلغ عنها وحالة التحقق منها.
+
+**تنبيه الدليل:** تم تجهيز الشيفرة والدفاتر، لكن لا يوجد حتى الآن دليل محفوظ على تشغيل الدفاتر في جلسة Kaggle الفعلية أو إنتاج جرد/نتائج تدقيق من بيانات APD6 أو DBAASP أو CAMP. لا تُعرض هذه المرحلة على أنها تحليل بيانات مكتمل أو تدريب نموذج.
+
+## Security and dependency audit
+
+- [تقرير تدقيق ما قبل الإتاحة العامة](docs/PUBLIC_RELEASE_AUDIT_AR.md)
+- سير عمل [فحص تاريخ Git للأسرار وتوليد SBOM وجرد تراخيص الاعتماديات](.github/workflows/security-audit.yml). تُرفع المخرجات كـ GitHub Actions artifacts ولا تُضاف تلقائياً إلى المستودع.
