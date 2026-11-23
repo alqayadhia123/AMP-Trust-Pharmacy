@@ -1,18 +1,12 @@
 """Audit the user-supplied E. coli peptide CSV; never infer biological validity."""
 from __future__ import annotations
-
-import hashlib
-import json
+import hashlib, json
 from pathlib import Path
-
 import numpy as np
 import pandas as pd
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
-REQUIRED_COLUMNS = [
-    "SEQUENCE", "LENGTH", "MIC_μgml",
-    "molecular_weight_kDa", "MIC_microM", "neg_log_mic_microM",
-]
+REQUIRED_COLUMNS = ["SEQUENCE", "LENGTH", "MIC_μgml", "molecular_weight_kDa", "MIC_microM", "neg_log_mic_microM"]
 AMINO_ACIDS = set("ACDEFGHIKLMNPQRSTVWY")
 
 
@@ -26,12 +20,11 @@ def audit_dataset(csv_path: str | Path) -> dict:
     if frame.empty:
         raise ValueError("Dataset contains no records")
 
-    sequences = frame["SEQUENCE"].fillna("").astype(str).str.replace(r"\\s+", "", regex=True).str.upper()
+    sequences = frame["SEQUENCE"].fillna("").astype(str).str.replace(r"\s+", "", regex=True).str.upper()
     invalid_by_row = sequences.map(lambda seq: sorted(set(seq) - AMINO_ACIDS))
     invalid_chars = sorted(set(char for chars in invalid_by_row for char in chars))
     length = pd.to_numeric(frame["LENGTH"], errors="coerce")
     length_mismatch = int((sequences.str.len() != length).sum())
-
     mic_um = pd.to_numeric(frame["MIC_microM"], errors="coerce")
     mic_mass = pd.to_numeric(frame["MIC_μgml"], errors="coerce")
     mw_kda = pd.to_numeric(frame["molecular_weight_kDa"], errors="coerce")
@@ -39,21 +32,18 @@ def audit_dataset(csv_path: str | Path) -> dict:
     positive_mic = mic_um.notna() & (mic_um > 0)
     formula_error = (neglog[positive_mic] + np.log10(mic_um[positive_mic])).abs()
 
-    # Since μg/mL == mg/L and kDa == 1000 g/mol:
-    # MIC(μM) = MIC(μg/mL) / MW(kDa). This is an internal consistency check,
-    # not evidence that the original assay or units were reported correctly.
+    # μg/mL == mg/L and kDa == 1000 g/mol, hence MIC(μM)=MIC(μg/mL)/MW(kDa).
     valid_conversion = mic_mass.notna() & mw_kda.notna() & (mw_kda > 0) & mic_um.notna()
     conversion_error = (mic_um[valid_conversion] - mic_mass[valid_conversion] / mw_kda[valid_conversion]).abs()
-
     valid_sequences = sequences.map(lambda seq: bool(seq) and not (set(seq) - AMINO_ACIDS))
     calculated_mw = pd.Series(np.nan, index=frame.index, dtype=float)
     for index in frame.index[valid_sequences]:
         calculated_mw.loc[index] = ProteinAnalysis(sequences.loc[index]).molecular_weight() / 1000.0
     comparable_mw = calculated_mw.notna() & mw_kda.notna()
     mw_error = (calculated_mw[comparable_mw] - mw_kda[comparable_mw]).abs()
-
     numeric_columns = [length, mic_um, mic_mass, mw_kda, neglog]
     missing_numeric = int(sum(series.isna().sum() for series in numeric_columns))
+
     return {
         "file_name": path.name,
         "sha256": hashlib.sha256(raw).hexdigest(),
@@ -92,7 +82,7 @@ def main() -> None:
     parser.add_argument("--output", default="ecoli_training_audit.json")
     args = parser.parse_args()
     report = audit_dataset(args.csv_path)
-    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
