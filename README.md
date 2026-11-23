@@ -202,6 +202,12 @@ Raw exports and derived datasets originating from CAMP, DBAASP, APD6, or other t
 - سير عمل [فحص تاريخ Git للأسرار وتوليد SBOM وجرد تراخيص الاعتماديات](.github/workflows/security-audit.yml). تُرفع المخرجات كـ GitHub Actions artifacts ولا تُضاف تلقائياً إلى المستودع.
 
 
+## Project demo recording
+
+- [توثيق تسجيل العرض المرئي وحدود الدليل](docs/DEMO_VIDEO_AR.md)
+
+The owner-provided screen recording has been reviewed and documented. The MP4 binary itself is **not yet stored in this repository**; see the documentation for the exact status and the required upload path.
+
 ## Project presentation
 
 - [Arabic presentation overview and eight-slide outline](docs/AMP-TRUST_PRESENTATION_AR.md)
