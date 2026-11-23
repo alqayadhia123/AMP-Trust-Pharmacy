@@ -1,6 +1,6 @@
 # النموذج الأولي العامل والسيناريوهات التطبيقية (Working Prototype)
 
-**المشروع:** AMP-Trust — Antimicrobial Peptide Sequence Explorer & Agentic Workflow  
+**المشروع:** AMP-Trust — Antimicrobial Peptide Sequence Explorer & Evidence-Aware Workflow  
 **المرحلة:** الأسبوع التنفيذي — الورشة 03: بناء النموذج الأولي  
 **التاريخ المرجعي:** 25 نوفمبر 2026  
 **الفرع المرجعي:** `audit/amp-trust-p0`  
