@@ -73,3 +73,9 @@ def test_ai_explicit_negative_limit_statement_is_not_flagged_as_positive_claim()
     )
 
     assert verification["checks"]["no_flagged_positive_biological_claims"] is True
+
+
+def test_workflow_identifies_itself_as_bounded_and_deterministic():
+    result = run_analysis_workflow("ACDEFGHIK")
+
+    assert result["workflow_type"] == "BOUNDED_DETERMINISTIC_WORKFLOW"
