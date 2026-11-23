@@ -107,3 +107,13 @@
 7. حفظ إثبات الرفع.
 
 لا تُغيّر خصوصية المستودع أو تدمج PR كجزء تلقائي من هذه القائمة؛ يحتاج ذلك قراراً منفصلاً ومراجعة مستقلة.
+
+
+## 6. أدلة CI المحدثة على فرع الحزمة — 23 نوفمبر 2026
+
+الـ commit الحالي للحزمة وقت المراجعة: 2a0382c592730786c3fad18cbfd68abfdb9e643c.
+- [P0 tests run 45252823232](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823232): success؛ compileall نجح؛ 64 passed و3 warnings في 1.43 ثانية.
+- [Security audit run 45252823172](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823172): success؛ Gitleaks فحص 183 commits ولم يجد أسراراً مكشوفة؛ SBOM وجرد تراخيص التطبيق وKaggle نجحا.
+- artifacts: Streamlit 14855523077، Kaggle 14857252557.
+
+**تحديث الحالة:** بوابة الاختبارات الآلية اجتازت على هذا commit. بوابة الأمن اجتازت فحوص Gitleaks وSBOM فقط؛ لا تزال المراجعة اليدوية والخصوصية والاستضافة والاختبار الحي مفتوحة. الاختبارات لا تثبت الصلاحية البيولوجية أو جودة نموذج ML.
