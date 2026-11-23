@@ -25,6 +25,10 @@ jobs:
           persist-credentials: false
       - name: Scan every reachable commit and ref with Gitleaks
         uses: docker://ghcr.io/gitleaks/gitleaks:v8.24.3
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: /github/workspace
         with:
           args: git --log-opts=--all --redact --exit-code 2 .
 
