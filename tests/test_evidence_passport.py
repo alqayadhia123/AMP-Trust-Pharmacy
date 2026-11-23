@@ -37,6 +37,8 @@ def test_passport_records_computation_and_does_not_claim_experimental_evidence()
     assert passport["experimental_evidence"]["mic_records"] == []
     assert passport["computation"]["engine"] == "Biopython ProtParam"
     assert passport["verification"]["status"] == "PASSED"
+    assert passport["ai_interpretation"]["requested"] is False
+    assert passport["ai_interpretation"]["verification_status"] == "NOT_REQUESTED"
     assert "passport_sha256" in passport
 
 
