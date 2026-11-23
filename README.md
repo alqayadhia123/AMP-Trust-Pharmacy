@@ -57,10 +57,12 @@ All model comparisons must use the same pre-defined train/validation/test split.
 
 - `app.py`, `requirements.txt`: Streamlit prototype for sequence analysis, optional constrained explanation, and user-supplied evidence-table auditing (descriptors only; no activity prediction).
 - `notebooks/`: Kaggle inventory and data-audit notebooks currently tracked in Git.
+- `src/preprocessing/ecoli_training_audit.py`: structural audit for the user-supplied E. coli comparison CSV.
+- `docs/ECOLI_TRAINING_SET_80_AR.md`: source registration, initial file checks, and comparison safeguards for the E. coli dataset.
 - `src/preprocessing/`: sequence, tabular-data, provenance, and MIC preprocessing utilities.
 - `config/`: data-source, preprocessing, model, and evaluation configuration.
 - `tests/`: automated tests for preprocessing and notebook structure.
-- `docs/`: methodology and data dictionary.
+- `docs/`: methodology and data dictionary. The E. coli comparison file is registered as user-supplied with provenance/license pending; see its documentation before use.
 - `reports/FILE_MANIFEST.md`: reported Kaggle artifact inventory and verification status.
 
 Kaggle working-directory outputs and trained weights are not assumed to be present in this repository. See the manifest for their current disposition.
