@@ -57,6 +57,8 @@ All model comparisons must use the same pre-defined train/validation/test split.
 
 - `app.py`, `requirements.txt`: Streamlit prototype for sequence analysis, optional constrained explanation, and user-supplied evidence-table auditing (descriptors only; no activity prediction).
 - `notebooks/`: Kaggle inventory and data-audit notebooks currently tracked in Git.
+- `notebooks/03_ecoli_train_validation_audit.ipynb`: exact-overlap and substring audit for the E. coli training/validation files; homology independence remains unverified.
+- `docs/ECOLI_TRAIN_VALIDATION_AUDIT_AR.md`: Arabic run guide and interpretation limits for the split audit.
 - `src/preprocessing/ecoli_training_audit.py`: structural, sequence, molecular-weight, and MIC unit-consistency audit for the user-supplied E. coli comparison CSV.
 - `docs/ECOLI_TRAINING_SET_80_AR.md`: source registration, initial file checks, and comparison safeguards for the E. coli dataset.
 - `src/preprocessing/`: sequence, tabular-data, provenance, and MIC preprocessing utilities.
