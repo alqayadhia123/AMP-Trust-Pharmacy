@@ -43,6 +43,6 @@ Quiz scores and learner progress are held only in the active Streamlit session. 
 ## References
 - Brogden, K. A. (2005). Antimicrobial peptides: Pore formers or metabolic inhibitors in bacteria? *Nature Reviews Microbiology, 3*, 238–250. https://doi.org/10.1038/nrmicro1098
 - Hancock, R. E. W., & Sahl, H.-G. (2006). Antimicrobial and host-defense peptides as new anti-infective therapeutic strategies. *Nature Biotechnology, 24*, 1551–1557. https://doi.org/10.1038/nbt1267
-- Mookherjee, N., et al. (2020). Modulation of the host immune response by antimicrobial peptides. *Journal of Innate Immunity, 12*(1), 1–15. https://doi.org/10.1159/000496497
+- Jenssen, H., Hamill, P., & Hancock, R. E. W. (2006). Peptide antimicrobial agents. *Clinical Microbiology Reviews, 19*(3), 491–511. https://doi.org/10.1128/CMR.00056-05
 
 Verify full bibliographic metadata and consult the full text before formal academic citation.
