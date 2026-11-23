@@ -2,7 +2,7 @@ name: P0 tests
 
 on:
   push:
-    branches: [main, audit/amp-trust-p0, feature/amp-trust-academy-unit-01]
+    branches: [main, audit/amp-trust-p0, feature/amp-trust-academy-unit-01, feature/amp-evidence-passport]
   pull_request:
     branches: [main]
 
