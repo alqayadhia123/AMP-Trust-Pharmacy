@@ -109,7 +109,7 @@
 - [ ] حسم شروط APD/APD6 وDBAASP وCAMP وUniProt لكل ملف/مشتق يراد نشره.
 - [ ] التأكد من عدم وجود بيانات أو ملفات مستخدمين أو سجلات تشغيل خاصة.
 - [ ] اختيار ترخيص الشيفرة بموافقة مالك الحقوق وإضافة `LICENSE`.
-- [ ] إنشاء SBOM وتقرير تراخيص الاعتماديات.
+- [x] توليد SBOM وجرد تراخيص الحزم لبيئتي التطبيق والبحث؛ تبقى مراجعة التوافق والترخيص الفعلي لكل حزمة.
 - [ ] إعادة فحص آخر commit وتشغيل الاختبارات.
 - [ ] مراجعة إعدادات GitHub (الحماية، الفروع، Actions، الصلاحيات) قبل الإتاحة.
 - [ ] موافقة مالك المشروع الصريحة على تغيير المستودع إلى Public.
@@ -120,14 +120,16 @@
 
 ### Gitleaks
 - التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382
-- نُفذ Gitleaks CLI على تاريخ Git مع `--log-opts=--all` بعد استرجاع التاريخ الكامل (`fetch-depth: 0`).
-- سجل التشغيل يذكر: **30 commits scanned** و **no leaks found**.
+- نُفذ Gitleaks CLI على المراجع والالتزامات المتاحة بعد استرجاع تاريخ Git الكامل (`fetch-depth: 0`) واستخدام `--log-opts=--all`.
+- أحدث فحص ناجح: **96 commits scanned** و **no leaks found**.
+- رابط التشغيل: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45091031411
 - هذه النتيجة لا تغطي أسرار مزودي الخدمات المخزنة خارج GitHub، ولا تعني أن كل صيغة سر ممكنة ستُكتشف.
 
 ### SBOM وجرد تراخيص الحزم
-- نجح توليد CycloneDX SBOM وجرد تراخيص الحزم لبيئة التطبيق `requirements.txt`، ورُفعت الملفات كـ artifact باسم `streamlit-app-sbom-and-licenses`.
-- رابط الأثر: https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382/artifacts/14780524769
-- بيئة البحث/Kaggle `requirements-p0.txt` كانت لا تزال في مرحلة توليد SBOM عند تحرير هذا التقرير؛ لذلك لا يُسجل فحص الاعتماديات البحثية على أنه مكتمل بعد.
+- نجح توليد CycloneDX SBOM وجرد تراخيص الحزم لبيئة التطبيق `requirements.txt` وبيئة البحث/Kaggle `requirements-p0.txt`.
+- أثر التطبيق: [streamlit-app-sbom-and-licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382/artifacts/14780524769).
+- أثر البحث/Kaggle: [research-kaggle-sbom-and-licenses](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45090900382/artifacts/14781412254).
+- تم توليد الأثرين بنجاح ورفعهما كـ GitHub Actions artifacts، ولم تُضف ملفات SBOM إلى Git لتجنب تثبيت تقارير متغيرة قبل مراجعتها.
 - تقارير الحزم الآلية تساعد على المراجعة، لكنها لا تحسم وحدها التوافق القانوني لكل اعتماد أو الترخيص النهائي للمشروع.
 
 ## 9. قرار التدقيق
