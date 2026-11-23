@@ -27,3 +27,16 @@ def test_tabular_audit_preserves_mic_qualifier_and_flags_bad_value(tmp_path: Pat
     assert result["mic_columns_detected"] == ["MIC (ug/mL)"]
     assert result["duplicate_sequences"][0]["count"] == 2
     assert result["invalid_measurements"][0]["raw_value"] == "unknown"
+
+
+def test_tabular_audit_excludes_log_transformed_mic_from_raw_measurements(tmp_path: Path):
+    source = tmp_path / "transformed.csv"
+    source.write_text(
+        "SEQUENCE,MIC_μgml,MIC_microM,neg_log_mic_microM\\n"
+        "ACD,1.0,2.0,-0.30103\\n"
+        "EFG,2.0,4.0,-0.60206\\n",
+        encoding="utf-8",
+    )
+    result = audit_delimited_file(source)
+    assert result["mic_columns_detected"] == ["MIC_μgml", "MIC_microM"]
+    assert result["invalid_measurements"] == []
