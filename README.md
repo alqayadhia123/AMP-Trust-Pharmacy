@@ -160,3 +160,8 @@ Run the focused tests with:
 ```bash
 pytest -q tests/test_sequences.py tests/test_sequence_input.py
 ```
+
+
+## Recorded test scenarios
+
+- [Scenario 1 — Standard reference peptide output](docs/test_scenarios.md): records the owner-reported AMP-Trust application output for `GIGKFLHSAKKFGKAFVGEIMNS`, including its evidence status and reproducibility requirements.
