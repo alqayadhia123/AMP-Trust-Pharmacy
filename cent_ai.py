@@ -17,8 +17,8 @@ def _secret(name: str) -> str:
         return ""
 
 
-def explain_descriptors(sequence: str, descriptors: dict[str, float]) -> tuple[str, str | None]:
-    """Explain computed descriptors only; never classify efficacy or safety."""
+def explain_descriptors(sequence_length: int, descriptors: dict[str, float]) -> tuple[str, str | None]:
+    """Explain descriptors without transmitting the raw peptide sequence."""
     api_key = _secret("CENT_AI_API_KEY")
     model = _secret("CENT_AI_MODEL")
     if not api_key:
@@ -40,7 +40,7 @@ def explain_descriptors(sequence: str, descriptors: dict[str, float]) -> tuple[s
                 "Answer concisely in Arabic with scientific caution."
             )},
             {"role": "user", "content": (
-                f"Sequence: {sequence}\nDescriptors: {descriptors}\n"
+                f"Sequence length (amino-acid residues): {sequence_length}\nDescriptors: {descriptors}\n"
                 "Provide a cautious, non-clinical interpretation."
             )},
         ],
