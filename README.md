@@ -236,3 +236,12 @@ The Streamlit evidence tab accepts a user-supplied UTF-8 CSV/TSV file (maximum 1
 ## Recorded test scenarios
 
 - [Scenario 1 — Standard reference peptide output](docs/test_scenarios.md): records the owner-reported AMP-Trust application output for `GIGKFLHSAKKFGKAFVGEIMNS`, including its evidence status and reproducibility requirements.
+
+
+## Reproducible Kaggle audit (added)
+
+- [Kaggle reproducible data-audit notebook](notebooks/02_kaggle_reproducible_audit.ipynb)
+- [Arabic execution guide and scientific gates](docs/KAGGLE_REPRODUCIBLE_AUDIT_AR.md)
+- Automated notebook validation: `tests/test_kaggle_reproducible_audit.py`.
+
+The notebook inventories user-attached Kaggle inputs, computes full SHA-256 hashes, inspects tabular schemas, audits FASTA symbols and parses MIC qualifiers conservatively. It deliberately blocks model training until provenance, label semantics and similarity-aware splitting have been reviewed. No APD6/DBAASP/CAMP run is claimed until actual Kaggle outputs are returned.
