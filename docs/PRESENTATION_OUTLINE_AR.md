@@ -6,7 +6,7 @@
 
 ## الشريحة 1 — العنوان والمشارك
 - AMP-Trust
-- Antimicrobial Peptide Sequence Explorer & Agentic Workflow
+- Antimicrobial Peptide Sequence Explorer & Evidence-Aware Workflow
 - From Peptide Sequences to Evidence-Aware Insights
 - اسم المشارك/الفريق والأدوار الفعلية فقط.
 - رابط النموذج الأولي والمستودع.
