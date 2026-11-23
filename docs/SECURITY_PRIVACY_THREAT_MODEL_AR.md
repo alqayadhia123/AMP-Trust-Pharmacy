@@ -133,3 +133,13 @@
 - [ ] موافقة صريحة قبل تغيير المستودع إلى Public أو دمج PR.
 
 **الحالة الحالية: SECURITY REVIEW OPEN — لا يوجد ادعاء باجتياز اختبار اختراق.**
+
+
+## 8. نتائج فحص فرع الحزمة — 23 نوفمبر 2026
+
+على commit 2a0382c592730786c3fad18cbfd68abfdb9e643c:
+- [P0 tests run 45252823232](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823232): نجاح compileall و64 passed, 3 warnings in 1.43s.
+- [Security audit run 45252823172](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823172): نجاح الوظائف الثلاث؛ Gitleaks فحص 183 commits وno leaks found.
+- SBOM/license inventory artifacts: [Streamlit](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823172/artifacts/14855523077) و[Kaggle](https://github.com/alqayadhia123/AMP-Trust-Pharmacy/actions/runs/45252823172/artifacts/14857252557).
+
+هذه نتائج CI وليست اختبار اختراق أو تدقيق احتفاظ مزودي الخدمة. لا تزال مراجعة الحمولة الحية، الاستضافة، الفيديو، وحقوق البيانات مطلوبة.
