@@ -28,6 +28,13 @@ NEGATION_BEFORE_CLAIM = re.compile(
     r"\b(?:not|no|cannot|without|does not|isn't)\b|لا\s+|ليس\s+|غير\s+|لا\s+يمكن|لا\s+يثبت|لا\s+توجد",
     re.IGNORECASE,
 )
+SENTENCE_BOUNDARIES = ".!?؟;\n"
+
+
+def _claim_is_negated(text: str, claim_start: int) -> bool:
+    """Limit negation screening to the current sentence/clause."""
+    start = max(text.rfind(boundary, 0, claim_start) for boundary in SENTENCE_BOUNDARIES) + 1
+    return bool(NEGATION_BEFORE_CLAIM.search(text[start:claim_start]))
 
 
 def _number_of_decimals(token: str) -> int:
@@ -48,7 +55,7 @@ def verify_descriptor_output(
     missing = sorted(expected_keys - set(descriptors))
     invalid = sorted(
         key for key, value in descriptors.items()
-        if not isinstance(value, (int, float)) or not math.isfinite(value)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
     )
     issues: list[str] = []
     checks = {
@@ -70,8 +77,7 @@ def verify_descriptor_output(
             issues.append("يتضمن تفسير الذكاء الاصطناعي قيمة MIC/MBC رقمية دون سجل أدلة موثق مرتبط.")
 
         for claim in UNSUPPORTED_BIOLOGICAL_CLAIM.finditer(ai_text):
-            preceding = ai_text[max(0, claim.start() - 48):claim.start()]
-            if not NEGATION_BEFORE_CLAIM.search(preceding):
+            if not _claim_is_negated(ai_text, claim.start()):
                 checks["no_flagged_positive_biological_claims"] = False
                 issues.append(
                     "رُصدت صياغة تقريرية عن النشاط أو الفعالية أو السمية أو السلامة؛ "
@@ -80,7 +86,7 @@ def verify_descriptor_output(
                 break
 
         for descriptor, alias in DESCRIPTOR_ALIASES.items():
-            if descriptor not in descriptors or not isinstance(descriptors[descriptor], (int, float)):
+            if descriptor not in descriptors or isinstance(descriptors[descriptor], bool) or not isinstance(descriptors[descriptor], (int, float)):
                 continue
             pattern = re.compile(
                 alias + r"(?:\s+(?:value|is|of|equals)\s*)?[\s:=：]{0,24}" + NUMBER,
