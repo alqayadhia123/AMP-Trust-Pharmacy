@@ -1,0 +1,59 @@
+{
+  "dataset": "ecolitraining_set_80.csv",
+  "audit_run": "local_file_audit",
+  "sha256": "e7038af106b19c9034d6369d98b5a1a05a0f7b74c9463241f475125e72e162b9",
+  "rows": 3143,
+  "columns": [
+    "SEQUENCE",
+    "LENGTH",
+    "MIC_μgml",
+    "molecular_weight_kDa",
+    "MIC_microM",
+    "neg_log_mic_microM"
+  ],
+  "structural_checks": {
+    "missing_values_total": 0,
+    "duplicate_full_rows": 0,
+    "duplicate_sequences": 0,
+    "invalid_amino_acid_characters": [],
+    "invalid_sequence_rows": 0,
+    "sequence_length_mismatches": 0,
+    "numeric_parse_missing_values": 0
+  },
+  "compatibility_checks": {
+    "project_sequence_column_detected": "SEQUENCE",
+    "project_raw_mic_columns_detected": [
+      "MIC_μgml",
+      "MIC_microM"
+    ],
+    "transformed_log_mic_excluded_from_raw_mic_parsing": true,
+    "project_general_tabular_audit_invalid_measurements": 0,
+    "neg_log10_formula_max_abs_error": 3.1404055015290025e-9,
+    "mic_mass_to_molar_conversion_max_abs_error_microM": 4.793521384272026e-7,
+    "rows_with_mic_conversion_error_over_0_001_microM": 0,
+    "molecular_weight_max_abs_error_kDa_vs_biopython": 0.00010179999999948564,
+    "rows_with_molecular_weight_error_over_0_001_kDa": 0
+  },
+  "observed_ranges": {
+    "sequence_length_min": 5,
+    "sequence_length_max": 60,
+    "mic_microM_min": 0.006869126,
+    "mic_microM_median": 15.03261765,
+    "mic_microM_max": 9028.85478
+  },
+  "compatibility_status": "TECHNICALLY_COMPATIBLE_FOR_AUDIT; BIOLOGICAL_CROSS_SOURCE_COMPARABILITY_NOT_ESTABLISHED",
+  "provenance": {
+    "source_url": null,
+    "publication": null,
+    "license": null,
+    "organism": "not present in file; E. coli designation inferred from filename only",
+    "strain": null,
+    "assay_conditions": null
+  },
+  "decision": "Keep as a separate gated comparison source. Do not merge, train, rank candidates, or compare model metrics until source provenance, license, organism/strain, assay method/conditions, and target definition are verified.",
+  "notes": [
+    "Internal MIC unit conversion checked using MIC(μM)=MIC(μg/mL)/MW(kDa).",
+    "Molecular weights independently recalculated with Biopython ProtParam.",
+    "Passing structural and arithmetic checks does not validate original experimental measurements."
+  ]
+}

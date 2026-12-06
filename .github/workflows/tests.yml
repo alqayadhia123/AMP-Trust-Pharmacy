@@ -2,9 +2,9 @@ name: P0 tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, audit/amp-trust-p0, feature/amp-trust-academy-unit-01]
   pull_request:
-    branches: [main]
+    branches: [main, feature/amp-trust-academy-unit-01]
 
 jobs:
   tests:
@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install test dependencies
-        run: python -m pip install --upgrade pytest nbformat
+      - name: Install test and application dependencies
+        run: python -m pip install --upgrade pytest nbformat -r requirements.txt
+      - name: Compile application and source modules
+        run: python -m compileall -q app.py src pages
       - name: Run unit tests and notebook validation
         run: python -m pytest -q
