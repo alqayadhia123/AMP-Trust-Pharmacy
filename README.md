@@ -6,6 +6,13 @@
 
 إطار حاسوبي لفحص الببتيدات المضادة للميكروبات وتقييم سلامتها وتحليل الأدلة العلمية.
 
+> **التطبيق المباشر:** [افتح AMP-Trust Pharmacy على Streamlit](https://amp-trust-pharmacy-abdo.streamlit.app/)
+>
+> **المصدر البرمجي:** [GitHub — AMP-Trust-Pharmacy](https://github.com/alqayadhia123/AMP-Trust-Pharmacy) · الفرع الافتراضي: `main`
+>
+> **ملاحظة النشر:** رابط التطبيق هو نقطة الوصول إلى النموذج المستضاف. لا يُعد وجود الرابط دليلاً على أن نسخة Streamlit الحية قد سحبت تلقائياً آخر Commit بعد الدمج؛ تحقق من سجل التطبيق في Streamlit Community Cloud قبل العرض أو التقييم.
+
+
 ## Project scope
 AMP-Trust Pharmacy is a computational research project for data curation, peptide sequence quality control, physicochemical feature extraction, baseline machine-learning evaluation, uncertainty-aware prioritization, and evidence traceability.
 
